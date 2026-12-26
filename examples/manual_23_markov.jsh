@@ -1,5 +1,6 @@
 // The commands of chapter 23 of the manual of Grocer (markov)
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 4 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("us_revu");
@@ -27,7 +28,7 @@ EricDub.run("pltmsirf1(resirf1)");
 var rirf_cb = EricDub.msvar_irf_cb(rms, 20, 99, 0.1);
 EricDub.let("T", 1000);
 EricDub.let("nb_endo", 2);
-EricDub.run("nb_states=;");
+EricDub.let("nb_states", 2);
 EricDub.let("p", 2);
 EricDub.run("""
 C=matrix([0.5 0.3 0.4 0.2 ; 0.7 -0.5 0.2 -0.1 ; 0.1 0.6 0.8 -0.6 ; 0.1 0.2 0.5 -0.6
@@ -42,9 +43,9 @@ EricDub.load("anas");
 var r = EricDub.ms_mean(new String[]{"delts(log(construc))", "delts(log(ipi))", "delts(log(helpwanted))", "delts(log(revu))"},
     3, 1, 1, "opt_func=optim");
 var rf = EricDub.ms_forecast(r, "2003m11");
-rf = EricDub.ms_forecast(r1, 10);
-rf = EricDub.ms_forecast(r1, new double[]{4, 10});
-rf = EricDub.ms_forecast(r1, new String[]{"2002m7", "2003m11"});
+rf = EricDub.ms_forecast(r, 10);
+rf = EricDub.ms_forecast(r, new double[]{4, 10});
+rf = EricDub.ms_forecast(r, new String[]{"2002m7", "2003m11"});
 EricDub.load("enq5");
 var res1 = EricDub.ms_quali("KERN", new double[][]{{3, 0}}, 1, "delts(3,B_ACTPA)", "delts(3,C_VENPA)", "delts(3,I_PROPA)",
     "delts(3,I_GOULOT)", "delts(3,S_CAPA)", "nbstates=3", "testna=%f");

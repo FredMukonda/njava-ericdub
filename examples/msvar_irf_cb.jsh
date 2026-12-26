@@ -1,6 +1,7 @@
 // msvar_irf_cb: calculate confidence bands for impulse response functions for a Markov-switching VAR
 // The examples of its help page in Grocer.
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 3 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("msirf_d");

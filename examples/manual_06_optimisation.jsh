@@ -1,5 +1,6 @@
 // The commands of chapter 6 of the manual of Grocer (optimisation)
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 2 minutes.
 EricDub.clear();   // an empty workspace
 
 // data of the Nist problem 'Misra1'

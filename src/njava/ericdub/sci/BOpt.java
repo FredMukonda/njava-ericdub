@@ -18,7 +18,7 @@ final class BOpt extends B {
     static Out min(F fun, double[] x0, double[] lo, double[] hi, int maxCalls, int maxIter, double epsg, double epsf, double[] epsx, double df0) {
         int n = x0.length; Out o = new Out(); double[] x = x0.clone(); if (lo != null) for (int i = 0; i < n; i++) x[i] = Math.min(hi[i], Math.max(lo[i], x[i]));
         double[] g = new double[n]; double f = fun.f(x, g); o.calls = 1; if (Double.isNaN(f) || Double.isInfinite(f)) { o.f = f; o.x = x; o.g = g; o.why = "the function cannot be computed at the starting point"; return o; }
-        double[][] H = null; double[] bx = x, bg = g; int bad = 0;
+        double[][] H = null; double[] bx = x, bg = g; int bad = 0; double[] past = new double[20]; Arrays.fill(past, Double.MAX_VALUE);
         while (o.iter < maxIter && o.calls < maxCalls) {
             boolean[] fix = new boolean[n]; double gn = 0; for (int i = 0; i < n; i++) { if (lo != null && (x[i] <= lo[i] && g[i] > 0 || x[i] >= hi[i] && g[i] < 0)) fix[i] = true; else gn += g[i] * g[i]; } gn = Math.sqrt(gn);
             if (gn <= epsg) { o.why = "the gradient is small"; break; }
@@ -49,6 +49,8 @@ final class BOpt extends B {
             if (o.iter == 0 && sq > 0) for (int i = 0; i < n; i++) { Arrays.fill(H[i], 0); H[i][i] = sq / qq; }
             if (sq > 1e-14 * Math.sqrt(ss * qq)) { double[] hq = new double[n]; double qhq = 0; for (int i = 0; i < n; i++) { double v = 0; for (int j = 0; j < n; j++) v += H[i][j] * q[j]; hq[i] = v; qhq += v * q[i]; } double c = (1 + qhq / sq) / sq; for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) H[i][j] += c * s[i] * s[j] - (hq[i] * s[j] + s[i] * hq[j]) / sq; }
             x = y; g = gy; f = fy; o.iter++;
+            // twenty steps that change the first ten digits of nothing: only rounding is left
+            if (past[o.iter % 20] - f <= 1e-10 * Math.abs(f)) { o.why = "the function no longer falls"; break; } past[o.iter % 20] = f;
             if (dec <= epsf) { if (bad++ >= 1) { o.why = "the function no longer falls"; break; } if (dec <= 1e-13 * (1 + Math.abs(f))) H = null; } else bad = 0;
         }
         o.f = f; o.x = x; o.g = g; return o;

@@ -43,6 +43,11 @@ s_z(:,1)=s_fz(:,1).*prod(p_PX,'c');
 s_fx(1)=sum(s_z(:,1));
 s_z(:,1)=s_z(:,1)/s_fx(1);
 // calculation of the conditionnal likelihood by recurrence
+if var_inno ~= 1 then
+   // the loop over dates runs in Java (njava.ericdub.sci.Kalman)
+   [s_fx,s_z,s_fz]=switching_forward(matf,PX_c,PZ,puis,s_fx,s_z,s_fz,nbqua(1),nvar,nbstates)
+   return
+end
 for i=2:nf;
    if var_inno==1 then
       PZ=calcul_PZ(PZ_ti,PW,v1,v2,mat_inno(i-1,:));
@@ -60,5 +65,4 @@ end
  
  
 endfunction
- 
- 
+// Modified for EricDub, NJava project, December 2026: the loop over dates runs in Java

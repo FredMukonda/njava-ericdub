@@ -116,6 +116,10 @@ The methods are Grocer's own programs. They come with the package as text, corre
 which also draws the charts. What you type is Java. `EricDub.run("""...""")` runs commands exactly as they are typed in
 Scilab; the examples use it for loops and matrix algebra.
 
+The loops over dates of the dynamic factor models and of the qualitative Markov-switching models are written directly in Java,
+and the numerical searches stop once twenty steps no longer change the first ten digits of the function.
+A function that gives nothing back in Grocer gives `null` here.
+
 ## Checked against
 
 - **Grocer in Scilab 6.1.1.** The examples were run there and here. Of the 514 that run in Scilab without a correction, 421

@@ -1,6 +1,7 @@
 // ms_reg: estimate a Markvov Switching (MS) regression model by the maximum likelihood method
 // The examples of its help page in Grocer.
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 2 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("us_revu");

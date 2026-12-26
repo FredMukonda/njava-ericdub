@@ -239,7 +239,7 @@ else
      ncoeffs=nendo*(nlag+1)
      nfulllags=nlag+1
      nvars_pereq=size(beta_id,1)/nendo
-     beta_conew=zeros(nendo^2*(nlag+1),nb_states)
+     beta_conew=zeros(nendo^2*(nlag+1),1)
      jres=res('johansen res')
      jres_evec=jres('evec');
      nbr=res('nb coint rel')
@@ -257,7 +257,13 @@ else
          beta_conew(start_betnew+k,:)=beta_conew(start_betnew+k,:)+1
       end
       beta_const=beta_id(nvars_pereq*[1:nendo],:)
+   else
+      ncoeffs=nendo*nlag
+      nfulllags=nlag
+      beta_conew=beta_co
    end
+   // the coefficients are the same in all the states
+   beta_i=matrix(beta_conew,ncoeffs,nendo)
 
    if sigma_switch == 1 then
    // variances do not switch: the impulse response functions are not regime dependent
@@ -279,8 +285,8 @@ else
          P = eye(nendo,nendo);
       end
 
-      [IRF,PHI]=irf0(beta_i,hor,nendo,nlag,P)
-      resirf(1)($+1)='irf part state # '+string(i)
+      [IRF,PHI]=irf0(beta_i,hor,nendo,nfulllags,P)
+      resirf(1)($+1)='irf'
       resirf($+1)=IRF
 
    else
@@ -305,7 +311,7 @@ else
             P = eye(nendo,nendo);
          end
 
-         [IRF,PHI]=irf0(beta_i,hor,nendo,nlag,P)
+         [IRF,PHI]=irf0(beta_i,hor,nendo,nfulllags,P)
          resirf(1)($+1)='irf state #'+string(i)
          resirf($+1)=IRF
       end
@@ -315,4 +321,4 @@ end
 resirf('innovation type')=msg
 
 endfunction
-// Modified for EricDub, NJava project, December 2026: the constants were taken out of the first state only
+// Modified for EricDub, NJava project, December 2026: the constants were taken out of the first state only; the case where the autoregressive terms do not switch used undefined variables

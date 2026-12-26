@@ -1,6 +1,7 @@
 // msvar_irf: provide the impulse response functions (irf) from a Markov-switching VAR
 // The examples of its help page in Grocer.
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 2 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("anas");

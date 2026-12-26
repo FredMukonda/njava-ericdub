@@ -1,5 +1,6 @@
 // Hetero_TVP_VAR_d: a demonstration of Grocer
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 5 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.run("""

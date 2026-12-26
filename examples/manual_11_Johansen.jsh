@@ -1,5 +1,6 @@
 // The commands of chapter 11 of the manual of Grocer (Johansen)
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 2 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("juselius");

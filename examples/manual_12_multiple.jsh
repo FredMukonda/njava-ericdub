@@ -1,5 +1,6 @@
 // The commands of chapter 12 of the manual of Grocer (multiple)
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 8 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("grun");
@@ -143,13 +144,12 @@ EricDub.run("""
 path=TMPDIR+'/temp'
 mkdir(path) // create the corresponding folder
 """);
+EricDub.bounds("1963q3", "2001q3");
 res = EricDub.Hetero_TVP_VAR(2, new String[]{"Inflation", "Unemployment", "rate_3m"}, 10000, 2000, prior,
     EricDub.get("path"), 2000);
 res.show();
-EricDub.let("res", res);
-EricDub.run("""
-tvp_var_diagnos(res,'Bt')
-tvp_var_diagnos_hyperp(res,20)
-""");
+EricDub.tvpvar_diagnos(res, "Bt");
+EricDub.tvpvar_diagnos_hyperp(res, 20);
 EricDub.Hetero_TVP_VAR_stdresid(res, EricDub.eval("1:3"), 0.32);
+EricDub.let("res", res);
 EricDub.run("[irf_med,irf_mean,irf_low,irf_up]=Hetero_TVP_VAR_irf(res,['1975q1';'1981q3';'1996q1'],20,0.32)");

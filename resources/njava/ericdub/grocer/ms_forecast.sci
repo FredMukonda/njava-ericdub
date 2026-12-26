@@ -87,7 +87,7 @@ case 'ms mean' then
  
 case 'ms regression' then
    if grocer_nargin <= 2 then
-      grocer_exo_comp=grocer_rms('namex_co')
+      grocer_exo_com=grocer_rms('namex_co')
    end
  
    if grocer_nargin <= 3 then
@@ -220,4 +220,4 @@ if grocer_prt then
 end
  
 endfunction
-// Modified for EricDub, NJava project, December 2026: continued lines joined
+// Modified for EricDub, NJava project, December 2026: misprint in the name of a variable

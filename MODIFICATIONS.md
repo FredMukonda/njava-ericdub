@@ -125,6 +125,8 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | fcrit_df | zeros of the identity matrix became infinite; the tables come from the simulations of this package |
 | fernandez1 | continued lines joined |
 | fernandez_d | file paths for every system |
+| filt_ms_1latent | the loop over dates runs in Java |
+| filt_ms_2latent | the loop over dates runs in Java |
 | find_in_equations_d | file paths for every system |
 | findobject | row vectors |
 | FIS | the loop over dates runs in Java |
@@ -193,7 +195,7 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | mpltseries | the panels were drawn in separate windows |
 | mpltseries_d | file paths for every system |
 | ms_estimate | continued lines joined |
-| ms_forecast | continued lines joined |
+| ms_forecast | misprint in the name of a variable |
 | ms_mean_d | file paths for every system |
 | ms_mean_oos_d | file paths for every system |
 | ms_quali1 | continued lines joined |
@@ -203,7 +205,7 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | ms_var_d | file paths for every system |
 | ms_var_oos_d | file paths for every system |
 | ms_vecm_d | the data of the author are not in Grocer: the German data of Lutkepohl are used; same reason |
-| msvar_irf | the constants were taken out of the first state only |
+| msvar_irf | the constants were taken out of the first state only; the case where the autoregressive terms do not switch used undefined variables |
 | msvar_irf_cb | continued lines joined |
 | msvar_irf_cb_d | misprint |
 | msvar_irf_d | file paths for every system |

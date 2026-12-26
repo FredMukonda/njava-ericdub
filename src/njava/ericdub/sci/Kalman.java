@@ -97,4 +97,25 @@ final class Kalman {
         }
         return new Val[]{new Num(m, nobs + 1, at), cube(pt, m, nobs + 1), cube(p1, m, nobs)};
     }
+
+    /**
+     * [f, z, fz]: the filter of the qualitative Markov-switching models from the second date on.
+     * x (dates x quantiles * variables), px (quantiles x variables x states), pz (states x states), power (by date).
+     */
+    static Val[] switching(Num x, Num px, Num pz, Num power, Num f0, Num z0, Num fz0, int nq, int nv, int ns) {
+        int nf = x.r; double[] f = f0.re.clone(), z = z0.re.clone(), fz = fz0.re.clone(), w = new double[ns * ns], like = new double[nf * ns], p = new double[nf]; Arrays.fill(like, 1);
+        for (int s = 0; s < ns; s++) for (int v = 0; v < nv; v++) { // the probability of what is observed in each state, one column at a time
+            Arrays.fill(p, 0); for (int q = 0; q < nq; q++) { double b = px.re[q + nq * (v + nv * s)]; int o = (q + v * nq) * nf; for (int t = 0; t < nf; t++) p[t] += x.re[o + t] * b; }
+            int o = s * nf; for (int t = 0; t < nf; t++) like[o + t] *= p[t] == 0 ? 1 : p[t];
+        }
+        for (int t = 1; t < nf; t++) {
+            double e = power.re[t], sum = 0; if (t == 1 || e != power.re[t - 1]) for (int i = 0; i < w.length; i++) w[i] = e == 1 ? pz.re[i] : Math.pow(pz.re[i], e);
+            for (int s = 0; s < ns; s++) {
+                double a = 0; for (int k = 0; k < ns; k++) a += w[s + k * ns] * z[k + (t - 1) * ns];
+                fz[s + t * ns] = a; sum += z[s + t * ns] = a * like[t + s * nf];
+            }
+            f[t] = sum; for (int s = 0; s < ns; s++) z[s + t * ns] /= sum;
+        }
+        return new Val[]{new Num(f0.r, f0.c, f), new Num(ns, nf, z), new Num(ns, nf, fz)};
+    }
 }

@@ -1,6 +1,7 @@
 // prtfac_kalm: prints the results of dynamic factor estimation provided by the Kalman filter
 // The examples of its help page in Grocer.
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 4 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("BusinessSurvey");

@@ -1,5 +1,6 @@
 // The commands of chapter 26 of the manual of Grocer (factors)
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 8 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.run("""
@@ -26,7 +27,7 @@ var data = EricDub.dblist(EricDub.eval("GROCERDIR+'/data/fra_bs_sept25.dat'"));
 data.show();
 // the data_dfm vector contains the growth rate of GDP and the business survey balances
 EricDub.let("data", data);
-EricDub.run("data_dfm=['growthr(PIB_7CH)' ; data(2:27) ]");
+EricDub.run("data_dfm=['growthr(PIB_7CH)' ; data(3:28) ]");
 // set the weight of the factors lags into GDP growth
 EricDub.run("""
 transf=list()
@@ -35,8 +36,9 @@ for i=2:27
    transf(i)=[]
 end
 """);
-res = EricDub.DFM_estimate(EricDub.get("data_dfm"), 1, 4, 1.0E-6, EricDub.get("transf"), 0,
-    EricDub.eval("ones(26,1)"));
+EricDub.bounds("1980m1", "2019m12");
+res = EricDub.DFM_estimate(EricDub.get("data_dfm"), 1, 4, 1.0E-6, EricDub.get("transf"),
+    EricDub.eval("[0;ones(26,1)]"));
 var fac = EricDub.res2ts(res, "factors");
 EricDub.let("fac", fac);
 EricDub.ols("climate", "fac", "const");

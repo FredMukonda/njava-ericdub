@@ -64,6 +64,7 @@ final class BLin extends B {
         f("kernel", (e, a, n) -> { Num x = Ops.num(a[0]); Num[] s = Lin.svd(x, false); return r(cols(s[2], rank(x, a.length > 1 ? d(a, 1) : -1), x.c)); });
         f("bdiag", (e, a, n) -> { Num x = Ops.num(a[0]); Num[] q = spec(x, true); return r(diag(q[1]), q[0]); }); // a full diagonal form: the use with a very large bound
         v("sysdiag", BLin::blocks); also("sysdiag", "blockdiag");
+        f("switching_forward", (e, a, n) -> Kalman.switching(Ops.num(a[0]), Ops.num(a[1]), Ops.num(a[2]), Ops.num(a[3]), Ops.num(a[4]), Ops.num(a[5]), Ops.num(a[6]), (int) d(a, 7), (int) d(a, 8), (int) d(a, 9)));
         f("kalman_forward", (e, a, n) -> Kalman.filter(Ops.num(a[0]), Ops.num(a[1]), Ops.num(a[2]), Ops.num(a[3]), Ops.num(a[4]), Ops.num(a[5]), Ops.num(a[6])));
         f("kalman_backward", (e, a, n) -> Kalman.smoother(Ops.num(a[0]), Ops.num(a[1]), Ops.num(a[2]), Ops.num(a[3]), Ops.num(a[4]), Ops.num(a[5])));
         v("lsq", a -> Ops.mul(Lin.pinv(Ops.num(a[0]), -1), Ops.num(a[1])));

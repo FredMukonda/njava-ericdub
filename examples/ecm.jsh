@@ -1,6 +1,7 @@
 // ecm: performs error correction model estimation
 // The examples of its help page in Grocer.
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 1 minute.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("datajpl");   // load Le Sage matlab data

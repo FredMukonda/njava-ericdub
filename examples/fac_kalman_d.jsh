@@ -1,5 +1,6 @@
 // fac_kalman_d: a demonstration of Grocer
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 4 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("BusinessSurvey");

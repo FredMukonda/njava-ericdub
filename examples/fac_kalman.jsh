@@ -1,6 +1,7 @@
 // fac_kalman: perform the estimation of a dynamic factor model with the Kalman filter The model is: yi_t = lambda(i)*F_t+ui_t ARF(L)*F_t = MAF(L)*e_t ARi(L)*ui_t=ei_t
 // The examples of its help page in Grocer.
 // Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+// This example takes about 13 minutes.
 EricDub.clear();   // an empty workspace
 
 EricDub.load("BusinessSurvey");
