@@ -1,0 +1,3 @@
+ericdub-data 1
+grocer_invfunc|S|6x1|exp	log	asin	acos	exp10	square
+grocer_func|S|6x1|log	exp	sin	cos	log10	sqrt

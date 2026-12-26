@@ -1,0 +1,3 @@
+ericdub-data 1
+grocer_listfunctions|S|19x1|cosh	sinh	exp	sin	cos	sinh	abs	acos	acosh	asin	asinh	atan	atanh	cotg	log	log10	sqrt	tan	tanh
+grocer_listderivatives|S|4x1|sinh	cosh	exp	cos

@@ -1,0 +1,21 @@
+// johansen_test_lr_weakexo: in the Johansen procedure, test the long run weak exogenity of a subset of variables
+// The examples of its help page in Grocer.
+// Grocer inside (c) Eric Dubois, Emmanuel Michaux et al.; adapted for NJava in December 2026.
+EricDub.clear();   // an empty workspace
+
+EricDub.load("juselius");
+// create dummies used for regression p.111-112
+var post83q1 = EricDub.dummy(new String[]{"1973q1", "2003q1"}, new String[]{"1983q1", "2003q1"});
+EricDub.run("dum75q4=dummy(['1973q1';'2003q1'],'1975q4')-0.5*dummy(['1973q1';'2003q1'],['1976q1';'1976q2']);");
+var dum76q4 = EricDub.dummy(new String[]{"1973q1", "2003q1"}, "1976q4");
+var dum83q2 = EricDub.dummy(new String[]{"1973q1", "2003q1"}, "1983q2");
+var dum83q1 = EricDub.dummy(new String[]{"1973q1", "2003q1"}, "1983q1");
+EricDub.let("dum83q1", dum83q1);
+EricDub.let("dum76q4", dum76q4);
+var rj2 = EricDub.johansen(1, "dnk_Lm3rC", "dnk_Lyr", "dnk_DLpy", "dnk_Rm", "dnk_Rb", "exo_lt=post(1983q1)",
+    "exo_st=const;dum75q4;dum76q4;dum83q1");
+
+var rjtest21 = EricDub.johansen_test_lr_weakexo(rj2, 3, "dnk_Lm3rC");
+// Example taken from function johansen_d().
+// The first argument is the name of the result tlist stemming from a johansen estimation on Danish data.
+// The number of cointegration relations is set to 2. The variable whose long run weak exogeneity is tested is the variable 'dnk_Lm3rC'.

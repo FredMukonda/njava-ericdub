@@ -1,0 +1,617 @@
+Time series	a2m	expand an annual series into a monthly one
+Time series	a2q	expand an annual series into a quarterly one
+Time series	b2m	expand a b-monthly series into a monthly one
+Time series	car2freq	transforms a character into the corresponding frequency
+Time series	da2m	transforms daily data into monthly ones
+Time series	da2q	transforms daily data into monthly ones
+Time series	date2fq	return the frequency of a date
+Time series	date2num	return the numerical representation of a date
+Time series	date2num_fq	return the numerical representation and the frequency of a date
+Time series	date2num_m	retrieve from a matrix of dates in string format their numerical representation
+Time series	datelf2hf	For a given date, give the corresponding date at a higher frequency, with the corresponding subdivision given by ind. The same purpose as datelf2hf0 but with some tests on the input
+Time series	datelf2hf0	for a given date, gives the corresponding date at a highest frequency and for the subdivision ind of the original date
+Time series	datets	retrieve the dates of a time series
+Time series	def0_basets	create the default data base of the frequencies and their literal representation
+Time series	def_basets	create the data base of the frequencies and their literal representation
+Time series	def_dailyform	create the data base for the format of daily dates
+Time series	delda	Compute x(t)-x(t-n) for a timeseries or a tsmat x while ignoring na values
+Time series	delts	Compute x(t)-x(t-n) for a timeseries x
+Time series	diff_date	Computes the number of observations between 2 dates
+Time series	dummy	create a dummy variable equal to 1 over a sub-period, 0 over the rest of the period
+Time series	extrap	extrapolate the first time series by the growth rate of the following ones over the future of each preceding time series
+Time series	freq2car	transforms a frequency in the corresponding string
+Time series	freqts	return the frequency of a time series
+Time series	freqts_c	return the frequency of a time series
+Time series	growthr	Computes ts(t)/ts(t-lag_gr)-1
+Time series	lagda	Compute x(t-n) for a timeseries or a tsmat x, while ignoring na values
+Time series	lagts	Computes x(t-n) for a timeseries x(t)
+Time series	m2a	transforms monthly data into quarterly ones
+Time series	m2q	transform monthly data into quarterly ones
+Time series	num2date	transform a date in numerical presentation into its string format
+Time series	overlay	The same as the portable troll function overlay Creates a timeseries by overlaying several timeseries
+Time series	prtts	prints time series
+Time series	q2a	transforms quarterly data into annual ones
+Time series	q2m	expand a quarterly series into a monthly one
+Time series	reshape	create a time series from a vector of values and a beginning date
+Time series	seasdummy	transform a date in numerical presentation into its string format
+Time series	series	return the vector of a time series values
+Time series	st_dev	calculate the standard deviation of a vector, a timeseries or a tlist in tsmat format<<
+Time series	subper	take a timeseries over a subperiod
+Time series	ts2vec	transforms the values of a timeseries into the vector of its value
+Time series	ts_extrap	extrapolates a ts
+Time series	values	give the value of a timeseries for a given date
+Time series	var_t	at each date, variance of the values of n time series
+Time series	vec2ts	transform into a vector into a ts according to the bounds given in vector boun
+Matrices of Time series	addts2tsmat	add timeseries to a tsmat
+Matrices of Time series	db2tsmat	transform a database made of ts in a tsmat
+Matrices of Time series	ts2tsmat	transform n ts in a tsmat
+Matrices of Time series	tsmat2ts	transform a tsmat into n ts
+Matrices of Time series	tsmat_extrap	extrapolates variables of a tsmat
+Matrices of Time series	set_tsmat_names	Change how names change after an operation performed on a tsmat
+Basic functions	autocum	provides the vector (n x 1) or ts y such as: * y(t) = rho*y(t-1) + x(t) * y(t0) = x(t0) for the first observation t0
+Basic functions	cols	return the # of columns in a matrix x
+Basic functions	com_size	make a,b scalars equal to constant matrices of size(x) or leaves them unchanged if they are already common_size
+Basic functions	commutation	given any (m X n) matrix A, return the (mn X mn) K matrix such that: vec(A')=K*vec(A)
+Basic functions	crlag	circular lag function
+Basic functions	dblist	gives the content of a database (simple but not elegant and, I presume, not efficient)
+Basic functions	defaultcoef	determines the list of default coefs names in a set of equations
+Basic functions	detrend	removes a polynomial trend of order p from the columns of y (called by an example of Grocer, but absent from it) * y = a (n x k) matrix * p = the order of the trend (-1: y is returned as it is)
+Basic functions	dmult	computes the product of diag(A) and B
+Basic functions	duplication	Return Magnus and Neudecker's duplication matrix of size n
+Basic functions	easter_date	gives the Esater date for any year after 1583
+Basic functions	elimination	Return Magnus and Neudecker's elimination matrix of size n
+Basic functions	expbd2csv	export the content of a data base or a list of variables bd to a file that Excel can read
+Basic functions	expbd2exc	export the content of a data base or a list of variables bd to a file that Excel can read
+Basic functions	expbd2xls	export the content of a data base or a list of variables bd to a xls or xlxs Excel file
+Basic functions	extraptab	from a table (implicitly of stats...) filled for some values for the # of observations, calculate the corresponding values for n observations
+Basic functions	findcoef	in an equation where the coefficients are given by default (car1,...,carn) find the last coefficient in this equation and infer the names of the coefficients
+Basic functions	French_holi_inwd	dispatch the French public holidays according to the days of the week
+Basic functions	fuslist	make the fusion between the vectors of a list
+Basic functions	fusvect	makes the fusion of (n x1) vectors and sort them in increasing order
+Basic functions	getconfig	gets the name of the OS
+Basic functions	impexc2bd	importation of an excel file saved under csv format
+Basic functions	internet2sci	download a file from internet
+Basic functions	invpd	A dummy function to mimic Gauss invpd simply returns the inverse, with no checking for positive definiteness
+Basic functions	invvech	inverse of vech
+Basic functions	is_empty	check if a variable is empty
+Basic functions	is_scalar	determines if argument x is scalar
+Basic functions	joinstr	(similar to the one with the same name in portable troll) concatenate elements which can be strings or matrix of strings; when some arguments are vectors of string, then the function creates a string 
+Basic functions	lag	Generates lags and leads from a data matrix
+Basic functions	longrun_variance	Estimate the long run variance of a stationary series (see SalaniÃ© (1999), "Guide Pratique des SÃ©ries Stationnaires", Economie et PrÃ©vision, 137, 119-140
+Basic functions	matdiv	mimics gauss operation ./: perform matrix division even if matrices are not of the same dimension, but are row or column compatible
+Basic functions	matmul	mimics gauss operation .*: perform matrix multiplication even if matrices are not of the same dimension, but are row or column compatible
+Basic functions	meanc	function that mimics gauss function meanc: takes the mean of each column of a matrix and stores it in a column
+Basic functions	miss	function that mimics gauss function miss: converts to NA prespecified values in a matrix
+Basic functions	missrv	function that mimics gauss function missrv: converts NA to prespecified values in a matrix
+Basic functions	mlag	generate a matrix of n lags from a matrix (or vector) containing a set of vectors (For use in var routines)
+Basic functions	mlag0	generate a matrix of n lags from a matrix (or vector) containing a set of vectors (For use in var routines)
+Basic functions	mlagb	generates a matrix of n lags from a matrix (or vector) containing a set of vectors (For use in var routines)
+Basic functions	mvblockboot	Compute multivariate block-bootstrap
+Basic functions	nanvar	calculate the variance over non %nan values
+Basic functions	nb_days_permonth	Calculates the number of a peculiar day (Monday, Tuesday...) of the week in selected months
+Basic functions	newey_west	perform the Newey_West variance estimator if no truncation lag (l) is provided by the user, then it is fixed at floor(5*nobs^0.25)
+Basic functions	packr	function that mimics gauss function packr: deletes the rows of a matrix that contain any missing values
+Basic functions	polymult	function that mimics gauss function polymult polymult = Scilab function convol ! (but with greater precision)
+Basic functions	ptrend	produce an explanatory variables matrix containing a polynomial time-trend
+Basic functions	readxls2bd	importation of an excel file saved under csv format
+Basic functions	readxlsx	read xls or xlsx files into Scilab
+Basic functions	remNaNs_spline	fills missing values (%nan) in an matrix using
+Basic functions	repmat	mimics Matlab function repmat
+Basic functions	reshape_gauss	function that mimics gauss function reshape
+Basic functions	rev	function that mimics gauss function rev: reverses the order of the rows of a matrix
+Basic functions	rows	return the # of columns in a matrix x
+Basic functions	sci_unzip	unzip a file from Scilab
+Basic functions	search_cte	find the indexes of the constant columns in a matrix
+Basic functions	seqa	produce a sequence of values
+Basic functions	shiftr	mimics gauss shiftr function
+Basic functions	sortc	function that mimics gauss function sortc: sorts a matrix according to the value of one of its columns
+Basic functions	spencer	Filter a series using a 15-term two-sided Spencer filter
+Basic functions	stdc	function that mimics gauss function stdc: takes the standard deviations of each column of a matrix and stores them in a column
+Basic functions	str2mat	function that mimics matlab function str2mat: forms the string matrix
+Basic functions	str2vec	given a string 'xxx=yy1 sep ... sep yyn', define the vector ['yy1';...;'yyn']
+Basic functions	strsubst_trueobj	susbititue obj2 to obj1 in string txt provided it is alone or preceded by one of the characters in vector before and followed by one of the characters in vector after
+Basic functions	studentize	If x is a vector, substract its mean and divide by its standard deviation. If x is a matrix, do the above for each column
+Basic functions	tdiff	produce matrix differences
+Basic functions	transdif	differenciation and Box-Cox transformation
+Basic functions	trend	produce a vector equal to a time-trend with exponentiation p exponentiation p
+Basic functions	trimr	return a matrix (or vector) x stripped of the specified rows
+Basic functions	undrift	This function removes the drift or a linear time trend from a time series using the formula drift = (x(T) - x(1)) / (T-1)
+Basic functions	uninstall_grocer	uninstall grocer
+Basic functions	var2cor	transform a covariance matrix in a correlation matrix
+Basic functions	varcov0	calculate the variance-covariance matrix of z columns
+Basic functions	vec	create a column vector by stacking columns of x
+Basic functions	vec2col	transform a vector in its column form
+Basic functions	vec2row	transform a vector in its row form
+Basic functions	vech	create a column vector by stacking columns of x on and below the diagonal
+Basic functions	vech_gauss	mimics gauss function vech, that a creates a column vector by stacking columns of x on and below the diagonal. Note that the conventions are not the same as for grocer function vech
+Basic functions	vecr	creates a column vector by stacking rows of x
+Basic functions	xpnd1	mimics gauss function xpnd
+General Functions for estimation	bounds	sets the bounds of a regression
+General Functions for estimation	explolist	splits the list l1 in 2 lists containing the elements that do (l3) or do not (l1) verify the conditions contained in list l2
+General Functions for estimation	explon	explode n lists of variables into matrices, names and define corresponding bounds
+General Functions for estimation	explone	explode several variables into matrices, names and define corresponding bounds
+General Functions for estimation	explots	from a list of ts find the greatest time span over which the series are simultaneously defined and non NA and store in a vector the corresponding values
+General Functions for estimation	explouniv	explode endogenous and exogenous variables into matrices, names and define corresponding bounds
+General Functions for estimation	explovars	from a list of series retrieve their names or give them names if they don't have (when an element is not string), store the ts in a list, store the values of the vectors and matrices in a unique matri
+General Functions for estimation	lagbounds	lag bounds in a regression
+General Functions for estimation	res2ts	transform into a ts an object in a results tlist according to the bounds saved in the tlist
+Optimisation	hessian	Computes finite symmetric difference Hessian
+Optimisation	maxlik	maximize a (log likelihood) function
+Optimisation	newton_GGN11	find the 0 of an equation using the variant of the Newton method provided by Grau-Sanchez, Grau and Noguera "On the computational efficiency index and some iterative methods for solving systems of non
+Optimisation	newton_GGN11_sp	find the 0 of an equation using the variant of the Newton method provided by Grau-Sanchez, Grau and Noguera "On the computational efficiency index and some iterative methods for solving systems of non
+Optimisation	newton_U15	find the 0 of an equation using the variant of the Newton method provided by Ullah in his thesis "Numerical Iterative Methods For Nonlinear Problems", p. 37
+Optimisation	newton_U15_sp	find the 0 of an equation using the variant of the Newton method provided by Ullah in his thesis "Numerical Iterative Methods For Nonlinear Problems", p. 37 Adpated to a problem when the Jacobian is s
+Optimisation	newton_WKG11	find the 0 of an equation using the variant of the Newton method provided by X. Wang, J. Kou and C. Gu( 2011), Semilocal convergence of a sixth-order Jarrat method in Banach spaces, Numer. Algorithms,
+Optimisation	newton_WKG11_sp	find the 0 of an equation using the variant of the Newton method provided by X. Wang, J. Kou and C. Gu( 2011), Semilocal convergence of a sixth-order Jarrat method in Banach spaces, Numer. Algorithms,
+Optimisation	newton_XY16	find the 0 of an equation using the variant of the Newton method provided by X. Y. Xiao and H. W. Yin, âIncreasing the order of convergence for iterative methods to solve nonlinear systems,â Calco
+Optimisation	newton_XY16_sp	find the 0 of an equation using the variant of the Newton method provided by X. Y. Xiao and H. W. Yin, âIncreasing the order of convergence for iterative methods to solve nonlinear systems,â Calco
+Optimisation	numz0	calculate a numerical derivative of function namefunc at point param
+Optimisation	optimg	Grocer optimization function
+Single equation regressions	ar1_grad	evaluate minus the gradient of the log-likelihood for ols model with AR1 errors
+Single equation regressions	ar1_like	evaluate ols model with AR1 errors log-likelihood
+Single equation regressions	define_func2inv	save into the database functions.dat a string vector of functions and a string of the inverse of these functions
+Single equation regressions	deming	performs a linear Deming regression to find the linear coefficients: y = b(1) + b(2)*x under the assumptions that x and y *both* contain measurement error with measurement error variance related as la
+Single equation regressions	deming1	performs a linear Deming regression to find the linear coefficients: y = b(1) + b(2)*x under the assumptions that x and y *both* contain measurement error with measurement error variance related as la
+Single equation regressions	dynfore	provides a dynamic forecast from an equation estimated by ols(), hwhite(), olst(), lad(),
+Single equation regressions	gls	generalized least-squares regression
+Single equation regressions	gls1	generalized least-squares regression when variables looks like in the textbook
+Single equation regressions	hwhite	computes White's adjusted heteroscedastic consistent Least-squares Regression
+Single equation regressions	hwhitemod	computes White's adjusted heteroscedastic consistent Least-squares Regression for equations of a model
+Single equation regressions	invxpx	provide inversion of the matrix (x'x) using the QR decomposition
+Single equation regressions	iv	compute instrumental variables estimation for a single equation
+Single equation regressions	iv1	compute instrumental variables estimation when all variables are in vector or matrix form
+Single equation regressions	ivmod	estimate with instrumental variables an equation of a model
+Single equation regressions	lad	performs least absolute deviations regression
+Single equation regressions	lad1	performs least absolute deviations regression
+Single equation regressions	ladmod	compute least absolute deviations regression for equations of a model
+Single equation regressions	mcov	computes x'*u*u'*x References: H. White 1980, Econometrica Vol. 48 pp. 818-838
+Single equation regressions	nls	non linear least-squares regression
+Single equation regressions	nlsmod	estimate by non-linear least squares an equation of a model
+Single equation regressions	nwest	computes Newey-West's adjusted heteroskedastic and autocorrelation consistent (HAC) Least-squares Regression
+Single equation regressions	nwest1	computes Newey-West's adjusted heteroskedastic and autocorrelation consistent (HAC) Least-squares Regression
+Single equation regressions	nwestmod	computes Newey-West's adjusted heteroskedastic and autocorrelation consistent (HAC) Least-squares Regression for equations of a model
+Single equation regressions	ols	the most general function performing least-squares regression
+Single equation regressions	ols0	the most basic least-squares regression: provides only bhat and the inverse of matrix x'*x
+Single equation regressions	ols1	one of the numerous functions performing ordinary least squares: this one assumes that x et y are already a matrix and a vector and does not provide DW, RÂ² statistics
+Single equation regressions	ols2	least-squares regression when variables looks like in the textbook more efficient than ols (but less user-friendly)
+Single equation regressions	ols2_cons	least-squarols regrolssion with constraint Rb= r when variables look like in the textbook more efficient than ols (but less user-friendly)
+Single equation regressions	ols_cons	perform constrained least-squares regression when the constraints take the form: Rb = r
+Single equation regressions	olsar1	computes maximum likelihood ols regression for AR1 errors
+Single equation regressions	olsar1_1	computes maximum likelihood ols regression for AR1 errors
+Single equation regressions	olsarma	perform the estimation of an ols model with arma errors
+Single equation regressions	olsarma1	perform the estimation of ols model with arma errores
+Single equation regressions	olsarmamod	perform the estimation of an ols model with arma errors for an equation in a model
+Single equation regressions	olsc	compute Cochrane-Orcutt ols Regression for AR1 errors
+Single equation regressions	olsc0	compute Cochrane-Orcutt ols Regression for AR1 errors; low level function where variables are already in a matrix form; only the final rho, beta and their successive values are provided
+Single equation regressions	olsc1	compute Cochrane-Orcutt ols Regression for AR1 errors; low level function where variables are already in a matrix form
+Single equation regressions	olscmod	compute Cochrane-Orcutt ols Regression for AR1 errors for equations of a model
+Single equation regressions	olsmod	estimate by ols equations of a model
+Single equation regressions	olspec	perform ordinary least-squares and standard specification test (Chow in-sample stability tests computed at 50% and 90% of the sample; Doornik and Hansen normality test; heteroskedasticity test called 
+Single equation regressions	olspec1	perform ordinary least-squares and standard specification test (Chow in-sample stability tests computed at 50% and 90% of the sample; Doornik and Hansen normality test; heteroskedasticity test called 
+Single equation regressions	olspecmod	perform ordinary least-squares and standard specification test (Chow in-sample stability tests computed at 50% and 90% of the sample; Doornik and Hansen normality test; heteroskedasticity test called 
+Single equation regressions	olst	ols with t-distributed errors
+Single equation regressions	olst1	ols with t-distributed errors
+Single equation regressions	olstmod	estimate by ols with t-distributed errors equations of a model
+Single equation regressions	qreg	perform quantile regression
+Single equation regressions	qreg1	provides quantile regression on matrices
+Single equation regressions	ridge	computes Hoerl-Kennard Ridge Regression
+Single equation regressions	ridge1	computes Hoerl-Kennard Ridge Regression
+Single equation regressions	ridgemod	computes Hoerl-Kennard Ridge Regression for equations of a model
+Single equation regressions	robust	robust regression using iteratively reweighted least-squares
+Single equation regressions	rolreg	computes rolling/recursive regression and performs h-step ahead forecasts
+Single equation regressions	statfore	provides a static forecast from an equation estimated by ols(), hwhite(), olst(), lad(),
+Single equation regressions	theil	computes Theil-Goldberger mixed estimator y = X B + E, E = N(0,sige*IN) c = R B + U, U = N(0,v)
+Single equation regressions	theil1	computes Theil-Goldberger mixed estimator y = X B + E, E = N(0,sige*IN) c = R B + U, U = N(0,v)
+Econometric tests and diagnostics	AndPlob	perform the Andrews and Andrews and Ploberger stability tests, with asymptotic and bootstrapped p-values
+Econometric tests and diagnostics	archz	computes a test for ARCH(p)
+Econometric tests and diagnostics	archz0	computes a test for ARCH(p)
+Econometric tests and diagnostics	arlm	Lagrange multiplier autocorrelation test
+Econometric tests and diagnostics	arlm0	LM test of autocorrelation
+Econometric tests and diagnostics	arlm0_multi	LM multivariate test of autocorrelation
+Econometric tests and diagnostics	bkw	computes and prints BKW colinearity variance-decomposition proportions matrix
+Econometric tests and diagnostics	bkw_scale	computes and prints BKW colinearity variance-decomposition proportions matrix
+Econometric tests and diagnostics	bkwols	computes BKW COND index of a x matrix (with variables studentized to achieve invariance with respect to their scale)
+Econometric tests and diagnostics	bpagan	Breusch and Pagan heteroskedasticity test
+Econometric tests and diagnostics	bpagan0	Breusch and Pagan heteroscedasticity test low level command: assumes that the x variables, including the constant, have already been stacked in matrix x2
+Econometric tests and diagnostics	chowtest	provides the classical Chow test
+Econometric tests and diagnostics	chowtest0	provides the classical Chow test without printing its results, nor storing them in a tlist (see Chowtest())
+Econometric tests and diagnostics	clwest	Compute Clark and West test of forecast accuracy between nested models with the test of of martingal difference hypothesis as a special case
+Econometric tests and diagnostics	cusumb	compute backward cusum and cusum-squares test and plots the tests values along with their 5% confidence bands
+Econometric tests and diagnostics	cusumf	compute cusum and cusum-squares test and plots the tests values along with their 5% confidence bands
+Econometric tests and diagnostics	cusumsq_tab	give the 1%,5% and 10% stat level of the cusum- squared statistics
+Econometric tests and diagnostics	dchange	compute test of accuracy of forecast of direction of change
+Econometric tests and diagnostics	des_stat	presents basic statistics on a variable
+Econometric tests and diagnostics	dfbeta	computes BKW (influential observation diagnostics) dfbetas, dffits, hat-matrix, studentized residuals
+Econometric tests and diagnostics	diebmar	Compute Diebold and Mariano test for predictive accuracy while allowing for small sample correction as proposed by Harvey et al
+Econometric tests and diagnostics	doornhans	"omnibus" normality test
+Econometric tests and diagnostics	doornhans0	"omnibus" normality test
+Econometric tests and diagnostics	hetero_sq	provides the value of the Xi² hetero test and its significance level
+Econometric tests and diagnostics	hetero_sq0	provides the value of the XiÂ² hetero test and its significance level
+Econometric tests and diagnostics	hetero_sq0_multi	LM multivariate test of heteroskedasticity
+Econometric tests and diagnostics	jbnorm	Jarque and Bera normality test
+Econometric tests and diagnostics	jbnorm0	Jarque and Bera normality test
+Econometric tests and diagnostics	jbnorm_var1	Jarque and Bera normality test for a vector
+Econometric tests and diagnostics	li_mcleod	computes the Li-Mac Leod Q test of squared autocorrelations for a vector or the residuals of a tlist
+Econometric tests and diagnostics	ljungbox	computes the Ljung-Box Q test of autocorrelation for a vector or the residuals of a results tlist
+Econometric tests and diagnostics	predfail	performs out-of-sample predictive failure test
+Econometric tests and diagnostics	predfailin	Chow "predictive failure" test
+Econometric tests and diagnostics	predfailin0	Chow "predictive failure" test
+Econometric tests and diagnostics	recresid	compute recursive residuals
+Econometric tests and diagnostics	reliability	estimate the reliability of the variables in a regression
+Econometric tests and diagnostics	reset	Ramsay (1969) linearity test
+Econometric tests and diagnostics	reset0	Ramsey (1969) linearity test
+Econometric tests and diagnostics	waldchi	computes Wald Chi-squared test for linear constraints on parameters
+Econometric tests and diagnostics	waldf	computes Wald F-test for two regressions
+Econometric tests and diagnostics	waldf0	computes Wald F-test for two regressions
+Econometric tests and diagnostics	white	White heteroskedasticity test
+Econometric tests and diagnostics	white0	provides the value of the White test and its significance level
+Unit roots and cointegration	adf	carry out augmented Dickey-Fuller tests on a time-series vector
+Unit roots and cointegration	cadf	compute augmented Dickey-Fuller statistic for residuals from a cointegrating regression, allowing for deterministic polynomial trends
+Unit roots and cointegration	critecm	Computes critical values and p-values using the response surfaces in Ericsson and MacKinnon (1999) as implemented in the program ECMtest.xls (version 1.0)
+Unit roots and cointegration	ers	carry out Elliott-Rothenberg-Stock (ERS) test on a time-series vector
+Unit roots and cointegration	kpss	performs the KPSS test
+Unit roots and cointegration	olsecm	Error correction test for cointegration
+Unit roots and cointegration	phil_perr	compute Phillips-Perron test of a unit root hypothesis based on a Dickey-Fuller/Augmented Dickey-Fuller regression
+Unit roots and cointegration	rztcrit	return critical values for the Zt statistic used in cadf()
+Unit roots and cointegration	schmiphi	computes Schmidt-Phillips test
+Unit roots and cointegration	schmiphi_tab	compute Schmidt-Phillips critical values
+Johansen cointegration mmethod	c_sja	find critical values for Johansen maximum eigenvalue statistic
+Johansen cointegration mmethod	c_sjt	find critical values for Johansen trace statistic
+Johansen cointegration mmethod	johansen	perform Johansen cointegration tests
+Johansen cointegration mmethod	johansen_beta_part	in the Johansen procedure, impose and test restrictions on the cointegration relations (beta coefficients)
+Johansen cointegration mmethod	johansen_common_beta	in the Johansen procedure, impose and test common restrictions on the cointegration relations (beta coefficients)
+Johansen cointegration mmethod	johansen_eigen	calculate eigen values of a johansen procdure
+Johansen cointegration mmethod	johansen_known_alpha	in the Johansen procedure, impose and test that some columns of the alpha coefficients (the error corrections) are known
+Johansen cointegration mmethod	johansen_known_beta	in the Johansen procedure, impose and test some of the cointegration relations (beta coefficients)
+Johansen cointegration mmethod	johansen_normalize	normalize the eigen vector and error correction term from a johansen estimation
+Johansen cointegration mmethod	johansen_test_exo_lt	in the Johansen procedure, test that an exogenous variable has been correctly included in the cointegrating vectors
+Johansen cointegration mmethod	johansen_test_lr_weakexo	in the Johansen procedure, test the long run weak exogenity of a subset of variables
+Multivariate regressions	eq2xcol	transforms a list of strings into the column vector equal to the evaluation of the list of equations contained in grocer_listeq at point grocer_a
+Multivariate regressions	eqlist	recovers from an equation the name of the endogenous variable, the indexes of the coefficients (in a vector) and the names of the exogenous variables (also in a vector)
+Multivariate regressions	exploeqs	retrieve from the equations the list of endogenous, exogenous and instruments for a Two-Stage or Three-Stage Least-squares Regression
+Multivariate regressions	explosys	from a series of equations retrieve the matrix of exogenous variables, taking into acount the constraints (if any) imposed on the coefficients; the equations must be linear in the coefficients
+Multivariate regressions	sur	provide Zellner Seemingly Unrelated Regression
+Multivariate regressions	surmod	estimate by ols equations of a model
+Multivariate regressions	syslist	explode a list of equations into the lists of variables, coefficients, their index in each equation, value of endogenous variables, name of exogenous variables and, if necessary, updates the bounds
+Multivariate regressions	threesls	computes Three-Stage Least-squares Regression
+Multivariate regressions	twosls	computes Two-Stage Least-squares Regression
+VAR estimation	becm	performs bayesian error correction model estimation
+VAR estimation	bvar	Performs a Bayesian vector autoregression of order grocer_nlag
+VAR estimation	bvar1	Performs a Bayesian vector autoregression of order nlag
+VAR estimation	ecm	performs error correction model estimation
+VAR estimation	Hetero_TVP_VAR	TVP-VAR Time varying structural VAR with heteroskedastic covariance matrix. ************************************************************ The model is:
+VAR estimation	Hetero_TVP_VAR1	TVP-VAR Time varying structural VAR with heteroskedastic covariance matrix. ************************************************************ The model is:
+VAR estimation	Hetero_TVP_VAR_irf	Impulse response function for a Time varying structural VAR with with heteroskedastic covariance matrix
+VAR estimation	Hetero_TVP_VAR_stdresid	plots the time-varying standard deviations of residuals from a TVP VAR estimation
+VAR estimation	irf	Calculates Impulse Response Function for VAR
+VAR estimation	irf0	Calculates Impulse Response Function for VAR (low level function)
+VAR estimation	irf_asy	Calculates standard error of Impulse Response Function for VAR by means of the asymptotic formula
+VAR estimation	irf_bs	Calculates standard error of Impulse Response Function for VAR by means of bootstrapping
+VAR estimation	rolirf	Calculates Impulse Response Function for rolling VAR
+VAR estimation	rolvar	computes rolling VAR
+VAR estimation	rolvar_granger	perform Granger (non-)causality tests for a rolling VAR
+VAR estimation	scstd	determines bvar() function scaling factor using a univariate AR model (called by bvar1() only)
+VAR estimation	svar	Switch from a VAR estimated in reduced form to a sttuctural VAR, such as: B*u=A*eps with: * u = (correlated) residuals from the reduced form * eps = (uncorrelated) structural residuals
+VAR estimation	svar1	Switch from a VAR estimated in reduced form to a structural VAR, such as: B*u=A*eps with: * u = (correlated) residuals from the reduced form * eps = (uncorrelated) structural residuals
+VAR estimation	theilbv	do Theil-Goldberger for bvar model (called by bvar.sci)
+VAR estimation	tvpvar_diagnos	computes MCMC convergence diagnostics for some type of results (At, Bt, S, Q, W or Htstd) from a tvp-var results
+VAR estimation	tvpvar_diagnos_all	computes MCMC convergence diagnostics for some type of results (At, Bt, S, Q, W or Htstd) from a tvp-var results
+VAR estimation	tvpvar_diagnos_hyperp	prints the results of tvp_var diagnostics for matrices Q, S, W and Sigma(t) and plots the corresponding results
+VAR estimation	tvpvar_prior0	from broad parameters entered by the user, provide the prior tlist needed by fucntion Hetero_TVP_VAR function
+VAR estimation	VAR	performs vector autogressive estimation
+VAR estimation	var1	performs vector autogressive estimation
+VAR estimation	vare	performs vector autogressive estimation and returns only residuals
+VAR estimation	varf	performs forecasting by the mean of a vector autogressive estimation
+VAR estimation	vargranger	perform Granger (non-)causality tests for a VAR
+VAR estimation	varwithfac	perform the estimation of a VAR models with factors as exogenous variables The model is: Y_t = sum{i=1:p}{A_i*Y_{t-i}}+sum{j=1:k}{lambda_j*F_t}+ui_t ARF(L)*F_t = MAF(L)*e_t
+ARMA and VARMA estimation	acf	find sample autocorrelation coefficients
+ARMA and VARMA estimation	arma2param	explodes a Varmax model for estimation uses The input arguments corresponding to the model: (I + AR1Â·B + ... +ARpÂ·B^p)(I + ARS1Â·B^s + ... + ARSpsÂ·B^psÂ·s) y(t) = (G0 + G1Â·B + ... + GtÂ·B^l) u(t) 
+ARMA and VARMA estimation	arma_dv	Computes the partial derivatives of the matrices in reduced form of a VARMAX model with respect to i-th parameter of the theta vector
+ARMA and VARMA estimation	mak	Calculates a 2 sided k-period centered moving average
+ARMA and VARMA estimation	makts	Calculates a 2 sided k-period centered moving average
+ARMA and VARMA estimation	maok	Calculates a 1 sided k-period moving average
+ARMA and VARMA estimation	maokts	Calculates a 1 sided k-period moving average
+ARMA and VARMA estimation	pacf	find sample partial autocorrelation coefficients
+ARMA and VARMA estimation	theta2arm2	recovers the matrices of an ARMA process from the values of the estimated parameters
+ARMA and VARMA estimation	theta2arma	Converts a VARMA model to reduced form VARMAX notation. The input arguments corresponding to the model: (I + AR1·B + ... +ARp·B^p)(I + ARS1·B^s + ... + ARSps·B^ps·s) y(t) = (G0 + G1·B + ... + Gt·B^l) 
+ARMA and VARMA estimation	transf_roots	reverses roots lower than 1 in a L polynom and calculates the correction to apply to the variance of residuals
+ARMA and VARMA estimation	varma	estimate a VARMA model using E4 functions the ARMA model has the following form: AR(L)*ARS(L^s) y = MA(L)*MAS(L^s) e [+G(L)X] where L is the lag operator, X is an optional vector of exogenous variable
+ARMA and VARMA estimation	varmaf	performs forecasting from a VARMA model
+GARCH models	garch	regression estimation with garch(p,q) errors y(t) = X(t)*b + e(t), e(t) = N(0,h(t)) h(t) = a0 + ar(1)*h(t-1) + ... + ar(p)*h(t-p) + ma(1)*e(t-1)^2 + ... + ma(q)*e(t-q)^2
+GARCH models	garch_grad	gradient for garch model
+GARCH models	garch_grad2	gradient for garch model
+GARCH models	garch_like	log likelihood for garch model
+GARCH models	garch_sigt	generate garch model sigmas over time given maximum likelihood estimates
+GARCH models	garch_trans	function to transform the a0,ar(p),ma(q) parameters parameters of a garch(p,q)
+Automatic estimation	auto_test	from the specifications list given by the user, build the function which performs these specification tests and their corresponding names
+Automatic estimation	automatic	automatic selection of a model by least-squares regressions or maximum likelihodd along the lines suggested by Hendry and Krolzig and Doornik: starting from the list of exogenous variables provided by
+Automatic estimation	automatic_signed	automatic selection of a model by least-squares regressions as in Hendry and Krozlig, while imposing the sign of selected coefficients
+Automatic estimation	autovar2var	transform a tlist result from the automatic VAR estimation into a proper VAR tlist, for axample for the sake of IRF calculations. Rsqr, Rbar and derived statistics are absent even in the presence of c
+Automatic estimation	test_spec0	provide the vectors of 5 statistics of specification tests (2 Chow tests, the Doornik and Hansen normality test, the Breusch-Pagan autocorrelation test, the heteroscedasticity test) and their p-values
+Automatic estimation	test_varspec0	provide the vectors of 3 statistics of specification tests (the Doornik and Hansen normality test, the Breusch-Pagan autocorrelation test, the heteroscedasticity test) and their p-values
+Kalman filter estimation	filter	Kalman filter
+Kalman filter estimation	filter_like	generate model loglikelihood in a kalman model: y(t) = X(t)*B(t) + e(t), e(t) = N(0,R) B(t) = Z(t) * B(t-1) + v(t), v(t) = N(0,Q)
+Kalman filter estimation	kalman	maximum likelihood estimation of a kalman model: y(t) = X(t)*B(t) + Z(t)*A + e(t), e(t) = N(0,R) B(t) = Z(t) * B(t-1) + v(t), v(t) = N(0,Q)
+Kalman filter estimation	smoothing	provide smoothed values from a Kalman filtering
+Kalman filter estimation	tvp	time-varying parameter maximum likelihood estimation of the linear regression model y(t) = X(t)*B(t) + e(t), e(t) = N(0,R) B(t) = B(t-1) + v(t), v(t) = N(0,Q)
+Kalman filter estimation	tvp_param1	in a time-varying estimation, transform the vectors parameters into their matrix and vectors counterpart in the corresponding Kalman filter
+Kalman filter estimation	tvp_param1a	in a time-varying estimation, transform the vectors parameters into their matrix and vectors counterpart in the corresponding Kalman filter
+Kalman filter estimation	tvp_param1ad	in a time-varying estimation, transform the vectors parameters into their matrix and vectors counterpart in the corresponding Kalman filter
+Kalman filter estimation	tvp_param1d	in a time-varying estimation, transform the vectors parameters into their matrix and vectors counterpart in the corresponding Kalman filter
+Kalman filter estimation	tvp_param2	in a time-varying estimation, transform the vectors parameters into their matrix and vectors counterpart in the corresponding Kalman filter
+Kalman filter estimation	tvp_param2a	in a time-varying estimation, transform the vectors parameters into their matrix and vectors counterpart in the corresponding Kalman filter
+Kalman filter estimation	tvp_param2ad	in a time-varying estimation, transform the vectors parameters into their matrix and vectors counterpart in the corresponding Kalman filter
+Supplementary distribution functions	beta	beta function
+Supplementary distribution functions	beta_pdf	pdf of the beta(a,b) distribution
+Supplementary distribution functions	beta_rnd	random draws from the beta(a,b) distribution
+Supplementary distribution functions	bincoef	generate binomial coefficients
+Supplementary distribution functions	bino_rnd	random sampling from a binomial distribution
+Supplementary distribution functions	chis_pdf	returns the pdf at x of the chisquared(n) distribution
+Supplementary distribution functions	chis_rnd	generates random chi-squared deviates
+Supplementary distribution functions	fdis_pdf	returns pdf at x of the F(a,b) distribution
+Supplementary distribution functions	fdis_rnd	returns random draws from the F(a,b) distribution
+Supplementary distribution functions	gamm_pdf	returns the pdf at x of the gamma(a) distribution
+Supplementary distribution functions	gamm_rnd	a matrix of random draws from the gamma distribution
+Supplementary distribution functions	hypg_cdf	hypergeometric cdf function
+Supplementary distribution functions	hypg_inv	hypergeometric inverse (quantile) function
+Supplementary distribution functions	hypg_pdf	hypergeometric pdf function
+Supplementary distribution functions	hypg_rnd	hypergeometric random draws prob(X=x) = (N)^-1 (K)(N-K) (n) (x)(n-x)
+Supplementary distribution functions	logn_cdf	computes cdf of the lognormal distribution
+Supplementary distribution functions	logn_inv	computes inverse cdf (quantile) of the lognormal distribution
+Supplementary distribution functions	logn_pdf	pdf of the lognormal distribution for each component of x with mean m, variance v
+Supplementary distribution functions	logn_rnd	random draws from the lognormal distribution
+Supplementary distribution functions	logt_cdf	cdf of the logistic distribution
+Supplementary distribution functions	logt_inv	inv of the logistic distribution
+Supplementary distribution functions	logt_pdf	pdf of the logistic distribution at x
+Supplementary distribution functions	logt_rnd	random draws from the logistic distribution
+Supplementary distribution functions	norm_pdf	computes the normal probability density function for each component of x with mean m, variance v
+Supplementary distribution functions	norm_rnd	random multivariate vector based on var-cov matrix sig
+Supplementary distribution functions	pois_pdf	computes the normal probability density function at x of the Poisson distribution with parameter lambda
+Supplementary distribution functions	pois_rnd	generate random draws from the possion distribution
+Supplementary distribution functions	quantile	calculate the quantiles of variables X
+Supplementary distribution functions	stdn_pdf	computes the standard normal probability density for each component of x with mean=0, variance=1
+Supplementary distribution functions	tdis_pdf	returns the pdf at x of the t(n) distribution
+Supplementary distribution functions	tdis_rnd	returns random draws from the t(n) distribution
+Supplementary distribution functions	unif_rnd	returns a uniform random number between a,b
+Supplementary distribution functions	wish_rnd	generate random wishart matrix
+Business cycle tools	agf	evaluate autocovariance generating function for AR & MA at point w
+Business cycle tools	banerji	Randomization test to evaluate the leading profile of a series against another one Test the null H0: leads are not significant
+Business cycle tools	bkfilter	computes Baxter-King filter
+Business cycle tools	boosted_HP	perform the boosted Hodrick Prescott filter proposed by Peter C.B. Phillips and Zhentao Shi
+Business cycle tools	brybos	compute Bry-Boshan or Harding and Pagan turning points dating rules
+Business cycle tools	cffilter	computes Christiano-Fitzgrald filter
+Business cycle tools	define_recession	define whether peaks and troughs belong to a recession phase
+Business cycle tools	hpfilter	Hodrick Prescott filter
+Business cycle tools	hpofilter	one-sided HP filter one-sided detrended versions of a series using a white-noise + I(2) model
+Business cycle tools	spectral	compute the cospectrum, phase spectrum, coherency, dynamic correlation and cohesion of N time series
+Business cycle tools	specvarma	estimate parametric spectral density of VARMA process
+Contributions	balance_identity	Balances an identity that does not numerically adjust; the residual is shared on each term according to its absolute weight
+Contributions	contrib	Calculates contribution of variable vari to the evolution of an endogenous variable, with response function mainf_proxy
+Contributions	contrib_logq2gra	Calculates contributions of exogenous variables to the annual growth rate of an endogenous variable when the econometric equation is estimated on the logarithm of the quarterly observations of the var
+Contributions	mainf	Infinite Moving average representation of an ARMA process, supposed to be written: (1-ar(L))xt = ma(L) ut
+Panel econometrics	cdtest	tests for cross-sectional dependence in homegeneous or heterogeneous panels (Bias-adjusted LM tests and Pesaran 2004 test)
+Panel econometrics	cdtest_he0	Pesaran (2004) test of cross-sectional dependence in heterogeneous panel data models
+Panel econometrics	cdtest_lmadj_he0	Pesaran et alii bias-adjusted LM test of cross-sectional dependence in heterogeneous panel data models
+Panel econometrics	cdtest_lmadj_ho0	Baltagi et et alii bias-adjusted LM test of cross-sectional dependence in homogeneous panel data models
+Panel econometrics	movblockboot	In a moving-block bootstrap, gives the matrix that decomposes the initial sample into overlapping block and the matrix that randomly selects them
+Panel econometrics	paneldb	Build a panel tlist
+Panel econometrics	panelfit	Compute the fitted values of a panel regression (work with pooled, fixed effect & random effect estimation)
+Panel econometrics	pbetween	performs Between Estimation for Panel Data (for balanced or unbalanced data)
+Panel econometrics	pbetween1	performs Random Effects Estimation for Panel Data (for balanced or unbalanced data)
+Panel econometrics	pcce	Pesaran et alii common correlated effects estimators for static and dynamic heterogeneous panel data models
+Panel econometrics	pccemg1	Pesaran's common correlated effects mean group estimator for heterogeneous panel models
+Panel econometrics	pccep1	performs Pesaran's common correlated effects pooled estimator heterogeneous panel models
+Panel econometrics	pdccemg1	Pesaran and Chudik common correlated effects mean group estimator for heterogenous dynamic panel data models
+Panel econometrics	pdccemg_jkn1	Pesaran and Chudik common correlated effects mean group estimator with the half-panel jackknife correction for heterogeneous dynamic panel data models
+Panel econometrics	pfixed	Performs HAC or standard fixed effects estimation for panel data (for balanced or unbalanced data)
+Panel econometrics	pfixed1	performs Fixed Effects Estimation for Panel Data (for balanced or unbalanced data) using the within-groups estimation procedure
+Panel econometrics	pfixed_hac1	performs Fixed Effects Estimation for Panel Data (for balanced or unbalanced data) using the within-groups estimation procedure and Asymptotic Robust VCV 
+Panel econometrics	pfixed_mbb1	Fixed effects estimation for panel data using the within-groups estimation procedure and moving-block bootstrap percentile-t confidence intervals for the coefficients
+Panel econometrics	phaussman	performs Haussman test, used for testing the specification of the fixed or random effects model
+Panel econometrics	ppooled	Performs HAC or standard pooled effect estimation for panel data (for balanced or unbalanced data)
+Panel econometrics	ppooled1	performs Pooled Least Squares for Panel Data (for balanced or unbalanced data)
+Panel econometrics	ppooled_hac1	performs Pooled HAC Least Squares for Panel Data (for balanced data)
+Panel econometrics	prandom	performs Random Effects Estimation for Panel Data (for balanced or unbalanced data)
+Panel econometrics	prandom1	performs Random Effects Estimation for Panel Data (for balanced or unbalanced data)
+Panel unit root tests	ADF_Individual	ADF (1981) Unit Root Tests on Individual Times Series Augmented Dickey Fuller Tests for a collection of series entered as matrix. Lag Selection is perfromed with the k-max Criterion proposed by Dickey
+Panel unit root tests	BNG_ur	Bai and Ng (2004) test of unit root "A PANIC attack on unit root and cointegration", Econometrica, vol; 72, n°4, p.1127-1177
+Panel unit root tests	BNG_ur1	Bai and Ng (2004) test of unit root "A PANIC attack on unit root and cointegration", Econometrica, vol; 72, nÂ°4, p.1127-1177
+Panel unit root tests	Chang_IV	Chang (2002) unit root test "Nonlinear IV unit root test in panels with cross-sectional dependency", Journal of Econometrics, 110, 261-292n
+Panel unit root tests	Chang_IV1	Chang (2002) unit root test "Nonlinear IV unit root test in panels with cross- sectional dependency", Journal of Econometrics, 110, 261-292
+Panel unit root tests	Choi	Levin an Lin (1992) Unit Root Tests on Panel Data Levin, Lin and Chu (2002), Journal of Econometrics
+Panel unit root tests	Choi1	Choi(2006) Test of Unit Root "Unit Root Tests for Cross-Sectionally Correlated Panels" in Frontiers of Analysis and Applied Research, Cambridge University Press
+Panel unit root tests	IPS	Im, Pesaran and Shin (2003) test of unit root "Testing for Unit Root in Heterogeneous Panels", Journal of Econometrics, 115, p. 53-74
+Panel unit root tests	IPS1	Im, Pesaran and Shin (2003) test of unit root "Testing for Unit Root in Heterogeneous Panels", Journal of Econometrics, 115, p. 53-74
+Panel unit root tests	Levin_Lin	Levin an Lin (1992) Unit Root Tests on Panel Data Levin, Lin and Chu (2002), Journal of Econometrics
+Panel unit root tests	Levin_Lin1	Levin an Lin (1992) Unit Root Tests on Panel Data Levin, Lin and Chu (2002), Journal of Econometrics
+Panel unit root tests	Maddala_Wu	Levin an Lin (1992) Unit Root Tests on Panel Data Levin, Lin and Chu (2002), Journal of Econometrics
+Panel unit root tests	Maddala_Wu1	Maddala and Wu(1999) Test of Unit Root "A Comparative Study of Unit Root Tests with Panel Data and a New simple test", Oxford Bulletin of Economics and Statistics, Special Issue, p. 631-652
+Panel unit root tests	Moon_Perron	Moon and Perron (2003) test of unit root "Testing for a Unit Root in Panels with Dynamic Factors", Journal of Econometrics, Elsevier, vol. 122(1), p. 81-126, September
+Panel unit root tests	Moon_Perron1	Moon and Perron (2003) test of unit root "Testing for a Unit Root in Panels with Dynamic Factors", Journal of Econometrics, Elsevier, vol. 122(1), p. 81-126, September
+Panel unit root tests	Pesaran	Pesaran (2007) unit root test "A simple panel unit root test in the presence of cross-section dependence", Journal of Applied Econometrics, John Wiley & Sons, Ltd., vol. 22(2), pages 265-312
+Panel unit root tests	Pesaran1	Pesaran (2007) unit root test "A simple panel unit root test in the presence of cross-section dependence", Journal of Applied Econometrics, John Wiley & Sons, Ltd., vol. 22(2), pages 265-312
+Time series disaggregation	aggreg1	Generate a temporal aggregation matrix
+Time series disaggregation	bfl	Temporal disaggregation using the Boot-Feibes-Lisman method
+Time series disaggregation	bfl1	Temporal disaggregation using the Boot-Feibes-Lisman method
+Time series disaggregation	chowlin	Temporal disaggregation using the Chow-Lin method (high level function with vectors, matrices or ts and the possibility of default parmaters)
+Time series disaggregation	chowlin1	Temporal disaggregation using the Chow-Lin method (low-level function with matrices)
+Time series disaggregation	denton	Multivariate temporal disaggregation with transversal constraint
+Time series disaggregation	denton1	Multivariate temporal disaggregation with transversal constraint
+Time series disaggregation	difonzo	Multivariate temporal disaggregation with transversal constraint
+Time series disaggregation	difonzo1	Multivariate temporal disaggregation with transversal constraint
+Time series disaggregation	etalcalinsee	provide Insee's method for desaggegating time series with a high frequency indicator. The regression allows for: (a) AR(1) or RW rÃ©siduals (b) inclusion or exclusion of a constant
+Time series disaggregation	fernandez	Temporal disaggregation using the Fernandez method
+Time series disaggregation	fernandez1	Temporal disaggregation using the Fernandez method
+Time series disaggregation	litterman	Temporal disaggregation using the Litterman method (high level function with vectors, matrices or ts and the possibilty of default parmaters)
+Time series disaggregation	litterman1	Temporal disaggregation using the Litterman method
+Markov-switching models	cod_kern	divides the data into quantiles with a kernel method
+Markov-switching models	ms_estimate	estimate a MSVAR model by the maximum likelihood method
+Markov-switching models	ms_forecast	forecast with a MSVAR model
+Markov-switching models	ms_mean	estimate a Markvov Switching (MS) mean-variance model by the maximum likelihood method
+Markov-switching models	ms_mean_oos	run out-of-sample an estimated Markov-switching VAR
+Markov-switching models	ms_quali	estimate a ms turning point model
+Markov-switching models	ms_reg	estimate a Markvov Switching (MS) regression model by the maximum likelihood method
+Markov-switching models	ms_reg_oos	run out-of-sample an estimated Markov-switching regression model
+Markov-switching models	ms_var	estimate a Markvov Switching VAR model by the maximum likelihood method
+Markov-switching models	ms_var_oos	run out-of-sample an estaimated Markov-switching VAR
+Markov-switching models	msvar_draw	produce an artificial Markov switching VAR process
+Markov-switching models	msvar_irf	provide the impulse response functions (irf) from a Markov-switching VAR
+Markov-switching models	msvar_irf_cb	calculate confidence bands for impulse response functions for a Markov-switching VAR
+Markov-switching models	MSVAR_stderr	from a MSVAR estimation, compute hessian, gradians, stdev, tstat, pvalues and print parameters, adapted courtesy of Thierry Roncalli (1995)
+Bayesian Model Averaging	bintodec	convert "base 2" codes for models into bit
+Bayesian Model Averaging	bma_g	Compute bayesian model averaging under g-prior with selection of g-prior as proposed by Fernadez et alii (2001)
+Bayesian Model Averaging	bma_g1	Bayes model averaging estimates of Fernadez, Levy and Steel
+Bayesian Model Averaging	bma_g_signed	Compute bayesian model averaging under g-prior with selection of g-prior as proposed by Fernadez et alii (2001)
+Bayesian Model Averaging	bmapost_g	evaluates log marginal posterior of OLS bma model (OLS Bayesian model averaging)
+Bayesian Model Averaging	pltdensbma_g	prints the posterior density function of coefficient
+Bayesian Model Averaging	DMA	Prediction using DMA
+Bayesian Model Averaging	DMA1	Prediction using DMA
+Bayesian Model Averaging	find_new	determines if the variables in vinew represent a new model (called by bma_g2)
+Bayesian Model Averaging	jump_g	function used by sar BMA models to sample variables for changing model size
+Bayesian Model Averaging	mc3_g	function used by bma_g2 to sample variables for changing model size (called by bma_g)
+Generalized Method of Moments	gmm	Estimate model parameters using GMM
+Generalized Method of Moments	gmm1	Estimate model parameters using GMM
+Generalized Method of Moments	gmmAndMon	Andrews-Monahan HAC estimators
+Generalized Method of Moments	gmmCcapmJ	Gradiants of moment condition for power utility CCAPM example
+Generalized Method of Moments	gmmCcapmM	Moments condition for power utility CCAPM example
+Generalized Method of Moments	gmmDiagW	: Plots GMM weighting matrix
+Generalized Method of Moments	gmmDtest	performs D test of model comparison for efficient GMM as proposed by Newey & West (1987)
+Generalized Method of Moments	gmmLinJ	Provide Jacobian of moment conditions (Jacobian) for linear GMM estimation
+Generalized Method of Moments	gmmLinM	Provide moment conditions and error term for linear GMM estimation
+Generalized Method of Moments	gmmLM	performs LM test for efficient GMM
+Generalized Method of Moments	gmmLsFunc	Evaluate least squares function m(b)''Wm(b) at b
+Generalized Method of Moments	gmmLsGrad	Evaluate 2M(b)'W m(b) gradients of objective function
+Generalized Method of Moments	gmmMomtRestr	performs test of moment restriction for efficient GMM
+Generalized Method of Moments	gmmMsdJ	Provide Jacobian and error term for Mean/StdDev GMM estimation
+Generalized Method of Moments	gmmMsdM	Provide moment conditions and error term for Mean/Covar Estimates
+Generalized Method of Moments	gmmNlWald	performs nonlinear Wald test for GMM
+Generalized Method of Moments	gmmRdef	Compute the value of the restrictions for a nonlinear Wald test
+Generalized Method of Moments	gmmS	Calculates the spectral density matrix S in GMM
+Generalized Method of Moments	gmmWald	performs linear Wald test for GMM
+Factor Analysis	DFM_estimate	estimate a dynamic factor model (DFM) with series of potential different frequencies
+Factor Analysis	fac_density_boot	Factor density estimation using the bootstrap resampling
+Factor Analysis	fac_density_boot1	Factor density estimation using cross-section bootstrap
+Factor Analysis	fac_density_lko	Factor density estimation using leave k-out (rejection prob.=tau)
+Factor Analysis	fac_density_lko1	Factor density resampling using the leave k-out method (rejection prob.=tau)
+Factor Analysis	fac_kalman	perform the estimation of a dynamic factor model with the Kalman filter The model is: yi_t = lambda(i)*F_t+ui_t ARF(L)*F_t = MAF(L)*e_t ARi(L)*ui_t=ei_t
+Factor Analysis	fac_ml	Static factor analysis estimated by the maximum likelihood method
+Factor Analysis	fac_ml1	Static factor model. Estimation: Maximum Likelihood (ML)
+Factor Analysis	fac_pca	Static factor analysis
+Factor Analysis	fac_pca1	Static factor analysis with the selection of the number of factors according to Bai-Ng information criteria
+Factor Analysis	fac_pca_unbal	Principal component Factor estimation on an unbalanced panel
+Factor Analysis	fac_pca_unbal1	Principal component Factor estimation on an unbalanced panel
+Qualitative Econometrics	logit	compute Logit Regression
+Qualitative Econometrics	multilogit	implements multinomial logistic regression Pr(y_i=j) = exp(x_i''bet_j)/sum_l[exp(x_i''bet_l)] where: i = 1,2,...,nobs j,l = 0,1,2,...,ncat
+Qualitative Econometrics	multilogit1	implements multinomial logistic regression Pr(y_i=j) = exp(x_i''bet_j)/sum_l[exp(x_i''bet_l)] where: i = 1,2,...,nobs j,l = 0,1,2,...,ncat
+Qualitative Econometrics	ologit	compute multivariate ordered logit regression
+Qualitative Econometrics	ologit1	evaluate logit log-likelihood
+Qualitative Econometrics	oprobit	evaluate logit log-likelihood
+Qualitative Econometrics	oprobit1	evaluate probit log-likelihood
+Qualitative Econometrics	probit	computes Probit Regression
+Qualitative Econometrics	tobit	computes Tobit Regression
+Gauss to Scilab translation	gauss2sci	translate a file containing gauss programs
+Symbolic Analysis	add_derivative	add a derivative to the list of analytic ones
+Symbolic Analysis	analyse_eq	breaks down an equation into elementary bricks
+Symbolic Analysis	deriv_eq	provide the derivative of a function with respect to a variable x
+Symbolic Analysis	rebuild_eq	from an 'equation' tlist, recover the corresponding equation
+Creation and simulation of macroeconometric models	addeq	add equations to a model
+Creation and simulation of macroeconometric models	addsym	add a new variable in one of the possible lists (endoegnous, exogenous, residual)
+Creation and simulation of macroeconometric models	bounds_db4model	find the admissible bounds for a model and its database
+Creation and simulation of macroeconometric models	changeq	replace equations with other ones in a model
+Creation and simulation of macroeconometric models	changesym	changes the status of some variables in a model
+Creation and simulation of macroeconometric models	create_emptymodel	create the tlist of an empty model, that is without any declaration or equation
+Creation and simulation of macroeconometric models	create_model	from a txt file create a model
+Creation and simulation of macroeconometric models	create_model_eq	create the model from an equation of a model
+Creation and simulation of macroeconometric models	deleq	delete equations in a model
+Creation and simulation of macroeconometric models	delsym	remove some variables from a model
+Creation and simulation of macroeconometric models	find_in_equations	in a model, finds the equations where an object (endogenous, exogenous, residual, coefficient) is used
+Creation and simulation of macroeconometric models	model_setval	enter the values of a coefficient or a parameter into a model tlist
+Creation and simulation of macroeconometric models	rhs_minus_lhs	for a model and an associated database calculate the rhs minus the lhs of each equation and displays the absolute maximum value if it is above a threshold
+Creation and simulation of macroeconometric models	set_residuals2zero	in a tsmat associated to a model, set all residuals to 0 (useful for estimation purposes)
+Creation and simulation of macroeconometric models	simul_shock	simulate the impact of shocks to exogenous variables
+Creation and simulation of macroeconometric models	simulate	simulate macroeconometric models with lagged or simultaneous variables
+Creation and simulation of macroeconometric models	simulate_eq	simulate an equation of a model
+Tools for NSI data	add_ann_overlap	calculate the sum of chained volumes of QNA data built as chained volumes series with annual overlap
+Tools for NSI data	ann_overlap_2_baseprice	calculates the price of previous year from series expressed in volume at the chained prices of the previous year
+Tools for NSI data	ann_overlap_2_lastyvol	calculates the volume at the price of previous year from series expressed in volume at the chained prices of the previous year
+Tools for NSI data	carryover	perform the carryover of a time series
+Tools for NSI data	chained_Laspeyres	perform the aggregation of monthly series that are Laspeyres-type price indices and are computed as annual chain-indices with weights changing each year
+Tools for NSI data	contrichution	calculates the contribution to an aggregate of a variable, both expressed in volume at the chained prices of the previous year, using the formula deviced by the French quarterly national accountants
+Tools for NSI data	lastyvol_2_ann_overlap	calculates a quarterly chained volume times series from a quarterly volume times at previous year prices and the corresponding nominal time series
+Tools for NSI data	lastyvol_2_baseprice	the price of previous year from series expressed in volume at a base year
+Printings and graphs	dealyna	Split a vector y into a series of vectors, each containing only non NA successive values;save them into a list and save into another list the vectors of corresponding observations
+Printings and graphs	drawx	draw an x axis for a graph which is readable whatever number of values it contains
+Printings and graphs	drawy	draw a y axis for a graph which is readable whatever number of values it contains
+Printings and graphs	fan_chart	draws a fan-chart as the ones used by the Bank of England
+Printings and graphs	font_title	change the font of the title
+Printings and graphs	histg	plots as an histogram the probability distribution function of a variable
+Printings and graphs	histo_ts	plots series with bars as in Excel
+Printings and graphs	mat2latex	LaTex matrix or LaTex table representation of a scilab matrix
+Printings and graphs	mpltseries	Mutliple graphs on one window
+Printings and graphs	ndigits	Rounds a matrix to the desired number of decimals and converts it into string
+Printings and graphs	param_g	determines the size of the title chars
+Printings and graphs	pltcusum	plots the results of the cusum test
+Printings and graphs	plt_dfb	plots the dfbetas coefficients of an ols regression
+Printings and graphs	plt_dff	plots the dffits, studentized residuals and hat-matrix diagonal
+Printings and graphs	plt_impact_shock	plot results of the a simulation of a shock on a model
+Printings and graphs	pltacf	plots results from a acf or pacf estimation
+Printings and graphs	pltfac_kalm	plots the residuals of an ARMA estimation
+Printings and graphs	pltirf1	plots the results of the impulse functions from a var regression with one graph window per shock
+Printings and graphs	pltirf2	plots the results of the impulse functions from a var regression on a unique graph
+Printings and graphs	pltms_prob	plots the states probabilities from a Markov Swiching (ms) regression
+Printings and graphs	pltms_quali	plots the states probabilities from a Markov Swiching (ms) regression
+Printings and graphs	pltms_resid	plots the states probabilities from a Markov Swiching (ms) regression
+Printings and graphs	pltms_yyhat	plots the original and adjusted endogenous variables from a Markov Swiching (ms) regression
+Printings and graphs	pltseries	plots series... (scilab function plot2d, but with some scilab parameters fixed and new possibilities, such as ts)
+Printings and graphs	pltseries0	plots series... (scilab function plot2d, but with some scilab parameters fixed and new possibilities, such as ts, the mixing of bars and curves, the possibility to have 2 different axes,...)
+Printings and graphs	plttvp	plots the coefficients of a time-varying regression
+Printings and graphs	pltuniv	plots the results of least-squares regression
+Printings and graphs	pltvarma	plots the residuals of an ARMA estimation
+Printings and graphs	printmat	prints a matrix with aligned columns
+Printings and graphs	printsep	prints a separator at the end of a printing to make the presentation of results clearer
+Printings and graphs	prt_impact_shock	displays results of the a simulation of a shock on a model
+Printings and graphs	prt_test	print the results of specification tests included in a results tlist
+Printings and graphs	prt_tsmat	prints the data from 1 or more tsmat; this is in paticular suited to results from model simulations
+Printings and graphs	prtauto	prints the results of automatic() along the options given by the user and stored in lnp
+Printings and graphs	prtauto_multi	prints the sub-results named namemod in a tlist provided by automatic when there can be several regressions in the namemod field
+Printings and graphs	prtauto_univ	prints the sub-results named namemod in a tlist provided by automatic
+Printings and graphs	prtbma_g	prints the results of a Bayesian Model Averaging
+Printings and graphs	prtcdtest	Print the results of cross-sectional dependence tests
+Printings and graphs	prtchi	prints the results of a Chi2 test
+Printings and graphs	prtdiebmar	prints the results of the Diebold-Mariano statistics
+Printings and graphs	prtdisag	prints the results of least-squares regression on the file out
+Printings and graphs	prtfac_kalm	prints the results of dynamic factor estimation provided by the Kalman filter
+Printings and graphs	prtfac_pca	prints the results of a dynamic factor analyis
+Printings and graphs	prtfish	prints the results of a Fisher test
+Printings and graphs	prtgmm	Prints output using GMM res structure
+Printings and graphs	prthaussman	prints the results of a Haussman test on panel results
+Printings and graphs	prtjohan	prints the results of a Johansen cointegration test on the file out
+Printings and graphs	prtjohvec	prints the results of the first nbr cointegration vectors
+Printings and graphs	prtms	print a MS-VAR set of parameters in a readable form
+Printings and graphs	prtms_quali	print a HMM model based upon qualitative data
+Printings and graphs	prtres	prints the results of a regression on the file out
+Printings and graphs	prtsys	prints the results of system regression (sur, 2sls, 3sls) on the file out
+Printings and graphs	prttvp	prints the results of a time-varying regression on the file out
+Printings and graphs	prtunitr	prints the results of unit root tests on the file out
+Printings and graphs	prtuniv	prints the results of univariate regression on the file out
+Printings and graphs	prtvar	prints the results of a var regression on the file out
+Printings and graphs	prtvarf	prints the results of a var forecast on the file out
+Printings and graphs	prtvarma	prints the results of a ARMA or VARMA estimation on the file out
+Printings and graphs	yscale	determines from the y values of the values of the y scale
+Xlsx read and write	xlinfo	Test if file is an Excel workbook file and get info
+Xlsx read and write	xlread	Read Microsoft Excel spreadsheet file using Java
+Xlsx read and write	xlread_data	Auxiliary function used by xlread
+Xlsx read and write	xlread_scan	Auxiliary function used by xlread
+Xlsx read and write	xlwrite	Write to Microsoft Excel spreadsheet file using Java
+Added by EricDub	ols_robust	OLS with HC0 to HC4 or clustered standard errors
+Added by EricDub	wild_bootstrap	wild bootstrap test of one coefficient
+Added by EricDub	ardl_bounds	ARDL bounds test for a long-run relation, with bounds simulated for the sample size
+Added by EricDub	dols	long-run relation by dynamic OLS
+Added by EricDub	fmols	long-run relation by fully modified OLS
+Added by EricDub	ccr	long-run relation by the canonical cointegrating regression
+Added by EricDub	toda_yamamoto	Granger causality between variables in levels
+Added by EricDub	zivot_andrews	unit root test with one break at an unknown date
+Added by EricDub	bai_perron	several breaks at unknown dates
+Added by EricDub	threshold	regression with two regimes set by the level of a variable
+Added by EricDub	volatility	GARCH, GJR and EGARCH models with normal or Student errors
+Added by EricDub	elastic_net	lasso and elastic net with cross-validation
