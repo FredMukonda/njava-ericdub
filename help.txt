@@ -4,7 +4,7 @@
     r.vec("beta")   r.num("rsqr")   r.matrix("vcovar")   r.show()               results as Java values; r.fields() lists them
     EricDub.use(table, "1990q1");   EricDub.let("x", array);                    your own data
     EricDub.johansen(2, "lm1", "ly", "lp", "rnet")   VAR   ecm   automatic   garch   ms_var   gmm   kalman   pfixed   bma_g ... all as in Grocer
-    New: ols_robust  wild_bootstrap  ardl_bounds  dols  fmols  ccr  toda_yamamoto  zivot_andrews  bai_perron  threshold  volatility  elastic_net
+    New: ols_robust  wild_bootstrap  ardl_bounds  dols  fmols  ccr  toda_yamamoto  zivot_andrews  bai_perron  threshold  volatility  elastic_net  fevd
     EricDub.functions()   EricDub.functions("panel")   EricDub.doc("johansen")   find a function, read about it
     EricDub.run("""...""")      commands as typed in Scilab            EricDub.quiet(true)   no reports            EricDub.notice()   licence
     example("ericdub", "ericdub_first")   example("ericdub", "johansen")   example("ericdub", "manual_08_single")

@@ -24,7 +24,7 @@ end
 miny=min(y)
 maxy=max(y)
  
-if miny == maxy then
+if maxy-miny <= 1e-5*max(abs([miny maxy])) then
    if miny == 0 then
       y=[0;1]
       maxy=1
@@ -73,3 +73,4 @@ end
 scale=[ymin*nint-bool2s(just_scale):ymax*nint+bool2s(just_scale)]/nint*10^ordy
  
 endfunction
+// Modified for EricDub, NJava project, December 2026: a series that is constant up to rounding is drawn as one

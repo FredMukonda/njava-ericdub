@@ -36,7 +36,7 @@ for u=1:M
       for j=1:K
          xsetech([0 0.1+0.9*(j-1)/K 1 0.9/K])
          y=[IRF_part(:,j,i,u) , INF_part(:,j,i,u) , SUP_part(:,j,i,u)];
-         pltseries0(y,0,'response of '+namey(i)+' to an innovation in '+namey(j),string([0:hor]),-1,'styleg=7')
+         pltseries0(y,0,'response of '+namey(i)+' to an innovation in '+namey(j),string([0:hor]),-1,'leg=response;confidence band','color=[1 2 2]','style=[1 2 2]')
       end
    end
 end
@@ -50,9 +50,10 @@ for u=1:M
       for j=1:K
          xsetech([0 0.1+0.9*(j-1)/K 1 0.9/K])
          y=[IRF_full(:,j,i,u) , INF_full(:,j,i,u) , SUP_full(:,j,i,u)];
-         pltseries0(y,0,'response of '+namey(i)+' to an innovation in '+namey(j),string([0:hor]),-1,'styleg=7')
+         pltseries0(y,0,'response of '+namey(i)+' to an innovation in '+namey(j),string([0:hor]),-1,'leg=response;confidence band','color=[1 2 2]','style=[1 2 2]')
       end
    end
 end
  
 endfunction
+// Modified for EricDub, NJava project, December 2026: the band has one colour and a legend

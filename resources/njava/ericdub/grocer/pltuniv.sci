@@ -60,6 +60,13 @@ if res('prests') then
  
    dropna=res('dropna')
    bo=res('bounds')
+   if size(bo,'*') == 2 & ~dropna then
+      [bo_n,bo_f]=date2num_fq(bo($))
+      bo_p=(bo_n-date2num(bo(1)))/max(size(residual,1)-1,1)
+      if bo_p > 1 & bo_p < 1.5 then
+         bo(1)=num2date(bo_n-size(residual,1)+1,bo_f)
+      end
+   end
  
    if dropna then
    // estimation have been performed with the option dropna,
@@ -95,3 +102,4 @@ if fitted then
 end
  
 endfunction
+// Modified for EricDub, NJava project, December 2026: when a method loses the first observations, the dates of the chart start later

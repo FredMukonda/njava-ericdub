@@ -29,6 +29,10 @@ end
 for i=1:res('nvar')
    vari=betas(:,i)
    t='time varying coefficient for '+res('namex')(i)
+   if max(vari)-min(vari) <= 1e-5*max(abs(vari)) then
+      t=t+' (estimated as constant)'
+   end
    pltseries0(vari,[],t,string(xscale0),i)
 end
 endfunction
+// Modified for EricDub, NJava project, December 2026: the title says when a coefficient is estimated as constant

@@ -13,7 +13,7 @@ final class BPlot extends B {
         final TreeMap<Integer, H> figs = new TreeMap<>(); H fig, ax, last; final java.util.LinkedHashSet<H> touched = new java.util.LinkedHashSet<>();
         H fig() { if (fig == null) open(figs.isEmpty() ? 0 : figs.lastKey() + 1); return fig; }
         H ax() { H f = fig(); if (ax == null || ax.up != f) { ax = null; for (H k : f.kids) ax = k; if (ax == null) ax = new H("Axes", f); } return ax; }
-        void open(int id) { fig = figs.get(id); if (fig == null) { fig = new H("Figure", null).set("figure_id", id); figs.put(id, fig); } ax = null; touched.add(fig); }
+        void open(int id) { fig = figs.get(id); if (fig == null) { H was = figs.isEmpty() ? null : figs.lastEntry().getValue(); fig = new H("Figure", null).set("figure_id", id); if (was != null && was.p.get("color_map") instanceof Num m) fig.set("color_map", m); /* colours made with addcolor stay valid */ figs.put(id, fig); } ax = null; touched.add(fig); }
         H area(double[] w) { H f = fig(); if (w == null) { ax = new H("Axes", f); return ax; } for (H k : f.kids) { double[] b = k.nums("axes_bounds"); if (b != null && java.util.Arrays.equals(b, w)) return ax = k; } f.kids.removeIf(k -> k.kids.isEmpty() && k.p.get("title") == null); ax = new H("Axes", f); ax.set("axes_bounds", Num.row(w)); return ax; }
         H add(String kind, H up) { touched.add(fig()); return last = new H(kind, up); }
     }
@@ -32,10 +32,13 @@ final class BPlot extends B {
         Pen q = e.pen; int k = a.length; if (k > 0 && a[0] instanceof Str) { Val[] b = new Val[k - 1]; System.arraycopy(a, 1, b, 0, k - 1); a = b; k--; } boolean one = k == 1; Num x = Ops.num(a[0]), y = one ? x : Ops.num(a[1]); Map<String, Val> o = one ? opt(e, a, 1) : opt(e, a, 2, "style", "strf", "leg", "rect", "nax");
         if (y.r == 1) { y = Num.col(y.re); } if (one) x = Num.col(java.util.stream.IntStream.rangeClosed(1, y.r).asDoubleStream().toArray()); else if (x.r == 1) x = Num.col(x.re); H ax = q.ax(); boolean first = ax.kids.isEmpty(); double af = o.get("axesflag") instanceof Val w && w.size() > 0 ? v(w)[0] : -1; double ff = o.get("frameflag") instanceof Val w && w.size() > 0 ? v(w)[0] : -1;
         if (o.get("strf") instanceof Str s && s.s[0].length() == 3) { af = s.s[0].charAt(2) - '0'; if (af > 1 && af < 5) af = 2; ff = s.s[0].charAt(1) - '0'; } if (af >= 0) ax.set("axesflag", af); else if (first) ax.set("axesflag", 1);
+        if (first && ff != 0) ax.p.remove("data_bounds"); // a frame given before anything is drawn yields to the first curves, as in Scilab
         H c = q.add("Compound", ax); double[] st = o.get("style") instanceof Val w && w.size() > 0 ? v(w) : null; double[] r = o.get("rect") instanceof Val w && w.size() >= 4 ? v(w) : null;
         for (int j = 0; j < y.c; j++) { double[] xj = java.util.Arrays.copyOfRange(x.re, x.c > 1 ? j * x.r : 0, (x.c > 1 ? j * x.r : 0) + x.r), yj = java.util.Arrays.copyOfRange(y.re, j * y.r, (j + 1) * y.r); H p; if (bars) { p = new H("Bars", c).set("x", Num.col(xj)).set("y", Num.col(yj)); p.set("foreground", Math.max(1, st == null ? j + 1 : st[Math.min(j, st.length - 1)])); } else p = poly(c, xj, yj, st == null ? j + 1 : st[Math.min(j, st.length - 1)]); }
+        boolean[] twin = new boolean[y.c]; if (st != null && o.get("leg") instanceof Str) for (int j = 0; j < y.c; j++) for (int i = 0; i < y.c; i++) if (i != j && st[Math.min(i, st.length - 1)] > 0 && st[Math.min(i, st.length - 1)] == st[Math.min(j, st.length - 1)]) twin[j] = true;
+        for (int j = 0; j < y.c; j++) if (twin[j]) c.kids.get(j).set("line_style", 2); // two curves of one colour are the limits of a band
         if (r != null) rect(ax, r, first || ff == 1 || ff == 3 || ff == 5 || ff == 7); else if (ax.p.containsKey("data_bounds") && ff != 0 && y.re.length > 0) { H t = new H("Axes", null); t.kids.addAll(c.kids); t.set("tight", new Str("on")); rect(ax, Scene.bounds(t), false); }
-        if (o.get("leg") instanceof Str s && !s.s[0].isEmpty()) { String[] t = s.s[0].split("@"); double[] z = new double[t.length]; for (int i = 0; i < t.length; i++) z[i] = st == null ? i + 1 : st[Math.min(i, st.length - 1)]; legend(q, t, Num.row(z), 6, 1, ax); q.last = c; }
+        if (o.get("leg") instanceof Str s && !s.s[0].isEmpty()) { String[] t = s.s[0].split("@"); double[] z = new double[t.length]; for (int i = 0; i < t.length; i++) z[i] = st == null ? i + 1 : st[Math.min(i, st.length - 1)]; H l = legend(q, t, Num.row(z), 6, 1, ax); for (int i = 0; i < t.length && i < twin.length; i++) if (twin[i]) l.kids.get(2 * i).set("line_style", 2); q.last = c; }
         return r();
     }
     private static H legend(Pen q, String[] t, Num st, double opt, double size, H ax) {
@@ -74,7 +77,7 @@ final class BPlot extends B {
         f("xdel", (e, a, n) -> { Pen q = e.pen; if (a.length == 0) { if (q.fig != null) q.figs.values().remove(q.fig); } else if (a[0] instanceof H h) q.figs.values().remove(h); else for (double d : v(a[0])) q.figs.remove((int) d); q.fig = null; q.ax = null; return r(); }); also("xdel", "close", "delete");
         for (String s : "drawlater drawnow xinit xend driver xpause xclear showpixmap replot xclick show_window".split(" ")) f(s, (e, a, n) -> r());
         g("plot2d", (e, a, n) -> curves(e, a, false)); g("plot2d1", (e, a, n) -> curves(e, a, false)); g("plot2d2", (e, a, n) -> curves(e, a, false)); g("plot2d3", (e, a, n) -> curves(e, a, true));
-        f("plot", (e, a, n) -> { plot(e, a); return r(); }); f("mtlb_plot", (e, a, n) -> { plot(e, a); return r(); });
+        f("plot", (e, a, n) -> { plot(e, a); return r(); }); f("mtlb_plot", (e, a, n) -> { H x = e.pen.ax(); x.kids.clear(); x.p.remove("data_bounds"); x.p.remove("title"); /* as in Matlab, a new plot replaces the last */ plot(e, a); return r(); });
         f("subplot", (e, a, n) -> { int m, k, p; if (a.length == 1) { int d = i(a, 0); m = d / 100; k = d / 10 % 10; p = d % 10; } else { m = i(a, 0); k = i(a, 1); p = i(a, 2); } int r = (p - 1) / k, c = (p - 1) % k; e.pen.area(new double[]{(double) c / k, (double) r / m, 1.0 / k, 1.0 / m}); e.pen.touched.add(e.pen.fig()); return r(); });
         g("xsetech", (e, a, n) -> { Map<String, Val> o = opt(e, a, 0, "wrect", "frect", "logflag", "arect"); if (o.get("wrect") instanceof Val w && w.size() >= 4) e.pen.area(v(w).clone()); H x = e.pen.ax(); if (o.get("frect") instanceof Val w && w.size() >= 4) rect(x, v(w), true); return r(); });
         g("xset", (e, a, n) -> { if (is(a, 0, "window") || is(a, 0, "wdim") && false) e.pen.open(i(a, 1)); e.given = null; return r(); });

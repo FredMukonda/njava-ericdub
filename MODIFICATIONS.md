@@ -160,7 +160,9 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | hwhitemod_d | file paths for every system |
 | hypg_d | wrong argument |
 | IPS1 | continued lines joined |
-| irf | option ndraws was ignored; option size was ignored and hid function size; structural VAR |
+| irf | option ndraws was ignored; option size was ignored and hid function size; structural VAR; triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables; undefined variable; the asymptotic formula of the Choleski decomposition was used for structural VARs, where it does not hold: their bands come from the bootstrap; the option niter of the help did nothing |
+| irf_asy | the variances were divided twice by the number of observations: the bands were too narrow; the coefficients were not in the order of the derivatives; missing transposition; triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables |
+| irf_bs | triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables; the degrees of freedom were removed twice; the last draw was left out |
 | iv1 | continued lines joined |
 | ivmod_d | file paths for every system |
 | jbnorm | continued lines joined |
@@ -205,7 +207,7 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | ms_var_d | file paths for every system |
 | ms_var_oos_d | file paths for every system |
 | ms_vecm_d | the data of the author are not in Grocer: the German data of Lutkepohl are used; same reason |
-| msvar_irf | the constants were taken out of the first state only; the case where the autoregressive terms do not switch used undefined variables |
+| msvar_irf | the constants were taken out of the first state only; the case where the autoregressive terms do not switch used undefined variables; triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables |
 | msvar_irf_cb | continued lines joined |
 | msvar_irf_cb_d | misprint |
 | msvar_irf_d | file paths for every system |
@@ -263,13 +265,17 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | pfixed_hac1 | continued lines joined |
 | pfixed_mbb1 | the identifiers may be text |
 | phaussman | continued lines joined |
+| plt_msvarirf_cb | the band has one colour and a legend |
 | plt_rol_vargranger | continued lines joined |
 | pltacf | continued lines joined |
 | pltdma_probvar | continued lines joined |
+| pltfac | without dates the observations are numbered, not all called 0 |
 | pltirf1 | path or name of a file |
 | pltseries0 | undefined variable |
 | pltseries_d | the function was renamed |
 | pltspectral | continued lines joined |
+| plttvp | the title says when a coefficient is estimated as constant |
+| pltuniv | when a method loses the first observations, the dates of the chart start later |
 | pltuniv_d | file paths and small corrections |
 | ppooled4auto_explode | the identifiers may be text; an option set by the user left the program without default levels |
 | ppooled_hac1 | continued lines joined |
@@ -311,7 +317,7 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | rhs_minus_lhs_d | file paths and small corrections |
 | ridge1 | continued lines joined |
 | ridgemod_d | file paths for every system |
-| rolirf | continued lines joined |
+| rolirf | triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables; the bands of the option asym stopped with an error |
 | rolreg | continued lines joined |
 | rolreg_d | file paths for every system |
 | rolvar1 | continued lines joined |
@@ -377,8 +383,9 @@ The files are in `resources/njava/ericdub/grocer`; the original source is at <ht
 | waldchi_d | continued lines joined |
 | waldf | continued lines joined |
 | white | continued lines joined |
+| yscale | a series that is constant up to rounding is drawn as one |
 
-New files: detrend.
+New files: detrend, fevd, pltfevd, prt_vardecomp, prtfevd.
 
 Not included: the functions that read and write Excel files (replaced by Java code of this package) and the tables of MacKinnon and of
 Ericsson and MacKinnon (replaced by tables simulated with `src/njava/ericdub/sci/UnitRootTables.java`). The data files were converted

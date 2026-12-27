@@ -64,7 +64,7 @@ for i=1:length(varargin)
    case 'niter' then
       execstr('niter='+part(varargin(i),ieq+1:l))
    case 'size' then
-      execstr('size='+part(varargin(i),ieq+1:l))
+      execstr('siz='+part(varargin(i),ieq+1:l))
    end
 end
  
@@ -102,7 +102,7 @@ for i=1:nestim
       msg = 'Orthog. IRF: 1 unit changes';
       cholsigmap    = chol(sigma_i)'
       Dsr = diag(diag(cholsigmap));
-      P = inv(Dsr)*cholsigmap;
+      P = cholsigmap*inv(Dsr);
    else
       msg = 'Unorthog. IRF: 1 unit changes';
       P = eye(N,N);
@@ -114,7 +114,12 @@ for i=1:nestim
  
    select meth
    case 'asym' then
-      [irf_low_i,irf_upp_i]=irf_asy(results,mres,P,IRF,PHI_i,S,siz)
+      P0=P
+      if mres == 'chol1' | mres == 'chol2' then
+         P0=chol(sigma_i)'
+      end
+      res_i=tlist(['results';'neqs';'nx';'nlag';'nobs';'sigma';'xpxi'],N,results('nx'),p,results('nper'),sigma_i,squeeze(results('xpxi')(i,:,:)))
+      [irf_low_i,irf_upp_i]=irf_asy(res_i,mres,P0,IRF_i,bet_i,S,siz)
       irf_low(i,:,:)=irf_low_i
       irf_upp(i,:,:)=irf_upp_i
    case 'mc1' then
@@ -138,4 +143,4 @@ end
  
  
 endfunction
-// Modified for EricDub, NJava project, December 2026: continued lines joined
+// Modified for EricDub, NJava project, December 2026: triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables; the bands of the option asym stopped with an error

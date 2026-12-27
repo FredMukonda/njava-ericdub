@@ -75,7 +75,7 @@ EricDub.let("x", new double[]{1, 2, 3});   // or one variable at a time
 | Printings and graphs | `dealyna` `drawx` `drawy` `fan_chart` `font_title` `histg` `histo_ts` `mat2latex` `mpltseries` `ndigits` `param_g` `pltcusum` `plt_dfb` `plt_dff` and 45 more |
 | Xlsx read and write | `xlinfo` `xlread` `xlread_data` `xlread_scan` `xlwrite` |
 
-`EricDub.functions()` lists all 617 functions with what they do, `EricDub.functions("panel")` those that mention a word,
+`EricDub.functions()` lists all 618 functions with what they do, `EricDub.functions("panel")` those that mention a word,
 `EricDub.doc("ols")` explains one of them.
 
 ## What ÉricDub adds
@@ -92,6 +92,7 @@ EricDub.let("x", new double[]{1, 2, 3});   // or one variable at a time
 | `threshold` | regression with two regimes (Hansen), with a bootstrap test |
 | `volatility` | GARCH, GJR and EGARCH, normal or Student errors |
 | `elastic_net` | lasso and elastic net, penalty chosen by cross-validation |
+| `fevd` | forecast error variance decomposition of a VAR or structural VAR, table and chart |
 
 Also new: results that Java code can use, charts in the Plots pane of the Workbench, tables of NJava as data, reproducible
 random numbers (`EricDub.seed(1)`), and examples that run as they are.
@@ -99,7 +100,7 @@ random numbers (`EricDub.seed(1)`), and examples that run as they are.
 ## Examples
 
 Every example of Grocer's help pages, every demonstration and the commands of the chapters of its manual are in
-[examples](examples), 795 scripts in all, listed by chapter in [examples/INDEX.md](examples/INDEX.md).
+[examples](examples), 796 scripts in all, listed by chapter in [examples/INDEX.md](examples/INDEX.md).
 
 ```java
 example("ericdub", "johansen");              // the examples of the help page of johansen
@@ -134,6 +135,13 @@ A function that gives nothing back in Grocer gives `null` here.
 - **Unit root and error correction tables.** The tables of MacKinnon and of Ericsson and MacKinnon may only be passed on
   with the consent of their authors, so they are not here. The tables were simulated again (500,000 draws for 12 sample
   sizes). Critical values agree to about three digits (-3.143 instead of -3.144 for `olsecm`).
+- **Impulse responses.** Grocer's asymptotic bands (`irf`, `meth=asym`) divide the variances twice by the number of
+  observations and take the coefficients in another order, so they are much too narrow. With `mres=chol2` it scales the rows,
+  not the columns, so a shock is not one unit. Both are corrected; responses, bands and `fevd` agree with statsmodels.
+  The bands of a structural VAR come from the bootstrap.
+  The bands of rolling responses (`rolirf`, `meth=asym`) stopped with an error and are repaired.
+- **Charts.** The bands of confidence are shaded, legends stand below the chart, and labels that would overlap are left out.
+  A series that is constant up to rounding is drawn as a constant, on an axis that starts at zero.
 - **Repaired functions.** Functions that stopped with an error or used the wrong variable were corrected:
   [MODIFICATIONS.md](MODIFICATIONS.md) lists each change.
 - **Random numbers and optimisers.** Simulated examples and models found by a numerical search can differ in the last digits.

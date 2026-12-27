@@ -34,10 +34,10 @@ clf(); plot2d([1:12],[sqrt([1:12])' log([1:12])'],axesflag=0);
 drawaxis(x=1:12,y=0,dir='d',val=['jan' 'feb' 'mar' 'apr' 'may' 'jun' 'jul' 'aug' 'sep' 'oct' 'nov' 'dec']) ; drawaxis(x=1,y=[0:0.4:3.6],dir='l')
 """);
 EricDub.load("bdhenderic");
-EricDub.histg("delts(ly)", 10, 2, 1);
+EricDub.histg("delts(ly)", 10, 2, 2);
 EricDub.histg(EricDub.eval("delts(ly)"), 15, new double[][]{{0.8, 0.8, 0.8}});
 EricDub.pltseries0(EricDub.eval("[sqrt([1:12])',log([1:12])']"), 0, "",
-    new String[][]{{"jan", "feb", "mar", "apr", "may", "jun"}, {"jul", "aug", "sep", "oct", "nov", "dec"}}, 1);
+    new String[][]{{"jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"}}, 1);
 EricDub.load("bdhenderic");
 EricDub.pltseries("ly+lp-lm1", "rnet");
 EricDub.pltseries("ly+lp-lm1", "rnet", "yaxis=[1 2]");

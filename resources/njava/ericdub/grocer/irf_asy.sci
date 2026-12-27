@@ -40,13 +40,14 @@ p = results('nlag');
 nx=results('nx')
 nobs = results('nobs');
 sigma =results('sigma')
-sig_vecA= results('vcovar')
+xpxi=results('xpxi')
  
 index=[1:N*p]
 for i=2:N
    index=[index , [1:N*p]+(i-1)*(N*p+nx) ]
 end
-sig_vecA=sig_vecA(index,index)
+// variance of vec([A1 ... Ap]), in the order used below
+sig_vecA=xpxi(1:N*p,1:N*p) .*. sigma
 sig_sig=2*dupp*(sigma.*.sigma)*dupp'/nobs
  
 mult=cdfnor("X",0,1,1-siz/2,siz/2)
@@ -68,7 +69,7 @@ case 'chol1'
  
    h=eli'*inv(eli*(eye(N^2,N^2)+com) *(P0 .*. eye(N,N))*eli')
    grad_irf_R(:,:,1)=eye(N^2,N^2)
-   v(1:N,:)=sqrt(matrix(diag(h*sig_sig*h'),N,N)/nobs)
+   v(1:N,:)=sqrt(matrix(diag(h*sig_sig*h'),N,N))
  
    for s=1:S
       grad_As=0
@@ -82,22 +83,22 @@ case 'chol1'
       grad_irf_R(:,:,s+1)=grad_Rs
  
       v(1+s*N:(s+1)*N,:)=matrix(sqrt(diag(grad_As*sig_vecA*grad_As'+...
-                            grad_Rs*h*sig_sig*h'*grad_Rs')/nobs),N,N)
+                            grad_Rs*h*sig_sig*h'*grad_Rs')),N,N)
    end
  
 case 'chol2'
    Dsr = diag(diag(P0));
-   P = inv(Dsr)*P0;
-   R=eli'*inv(eli*(eye(N^2,N^2)+com) *(P .*. eye(N,N))*eli')
+   P = P0*inv(Dsr);
+   R=eli'*inv(eli*(eye(N^2,N^2)+com) *(P0 .*. eye(N,N))*eli')
  
    h=zeros(N^2,N*(N+1)/2)
    for i=1:N-1
       for j=i+1:N
-         h((i-1)*N+j,:)=R((i-1)*N+j,:)/P0(j,j)-P0(j,i)/P0(j,j)^2*R((j-1)*N+j,:);
+         h((i-1)*N+j,:)=R((i-1)*N+j,:)/P0(i,i)-P0(j,i)/P0(i,i)^2*R((i-1)*N+i,:);
       end
    end
    grad_irf_R(:,:,1)=eye(N^2,N^2)
-   v(1:N,:)=sqrt(matrix(diag(h*sig_sig*h')/nobs,N,N))
+   v(1:N,:)=sqrt(matrix(diag(h*sig_sig*h'),N,N))
  
    for s=1:S
       lags=min(s,p)
@@ -112,7 +113,7 @@ case 'chol2'
       grad_irf_R(:,:,s+1)=grad_Rs
  
       v(1+s*N:(s+1)*N,:)=matrix(sqrt(diag(grad_As*sig_vecA*grad_As'+...
-                            grad_Rs*h*sig_sig*h'*grad_Rs')/nobs),N,N)
+                            grad_Rs*h*sig_sig*h'*grad_Rs')),N,N)
    end
  
  
@@ -122,7 +123,7 @@ case 'original'
       grad_As=0
       grad_Rs=0
       for m=1:lags
-         grad_As=grad_As+(IRF(1+N*(s-m):N*(s-m+1),:) .*. I_N)*grad_A_A(:,:,m)+...
+         grad_As=grad_As+(IRF(1+N*(s-m):N*(s-m+1),:)' .*. I_N)*grad_A_A(:,:,m)+...
                  (I_N .*. bet(1+(m-1)*N:m*N,:)')*grad_irf_A(:,:,s+1-m)
       end
       grad_irf_A(:,:,s+1)=grad_As
@@ -137,3 +138,4 @@ irf_low=IRF-mult*v
 irf_upp=IRF+mult*v
  
 endfunction
+// Modified for EricDub, NJava project, December 2026: the variances were divided twice by the number of observations: the bands were too narrow; the coefficients were not in the order of the derivatives; missing transposition; triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables

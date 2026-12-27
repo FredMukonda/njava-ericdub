@@ -50,6 +50,8 @@ final class Scene {
         for (H k : h.kids) if (!k.kind.equals("Axes")) walk(k, b);
     }
 
+    /** False for a figure without anything to see. */
+    static boolean drawn(H f) { for (H a : f.kids) if (!a.kids.isEmpty() || a.p.get("title") instanceof H t && !t.text("text").isEmpty()) return true; return false; }
     static void paint(H f, Graphics2D g, int w, int h) {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON); g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
         g.setColor(Color.WHITE); g.fillRect(0, 0, w, h); for (H a : f.kids) if (a.kind.equals("Axes") && (!a.kids.isEmpty() || !a.p.isEmpty())) axes(a, g, w, h, f.kids.size());
@@ -58,28 +60,27 @@ final class Scene {
     /** Font sizes run from 1 to 6 and are turned into points that suit the width of the axes. */
     private static double points(double s, double scale) { return Math.max(9, Math.min(20, 8 + 2 * Math.min(s, 6)) * scale); }
 
-    private static final class Box { double x0, y0, x1, y1, low; double[] b; double x(double v) { return x0 + (v - b[0]) / (b[2] - b[0]) * (x1 - x0); } double y(double v) { return y1 - (v - b[1]) / (b[3] - b[1]) * (y1 - y0); } }
+    private static final class Box { double x0, y0, x1, y1, low; double[] b, keep; final List<H> grid = new ArrayList<>(); double x(double v) { return x0 + (v - b[0]) / (b[2] - b[0]) * (x1 - x0); } double y(double v) { return y1 - (v - b[1]) / (b[3] - b[1]) * (y1 - y0); } }
 
-    private static void all(H h, String kind, List<H> o) { for (H k : h.kids) { if (k.kind.equals(kind)) o.add(k); if (!k.kind.equals("Axes")) all(k, kind, o); } }
+    private static void all(H h, String kind, List<H> o) { for (H k : h.kids) { if (k.kind.equals(kind)) o.add(k); if (!k.kind.equals("Axes") && !k.kind.equals("Legend")) all(k, kind, o); } }
 
     private static void axes(H a, Graphics2D g0, int W, int H, int many) {
-        double[] r = a.nums("axes_bounds"); if (r == null) r = new double[]{0, 0, 1, 1}; double w = r[2] * W, h = r[3] * H; if (w < 20 || h < 20) return; Graphics2D g = (Graphics2D) g0.create(); g.translate(r[0] * W, r[1] * H); double sc = Math.max(0.7, Math.min(1, Math.min(w / 520, h / 260 + 0.25)));
+        double[] r = a.nums("axes_bounds"); if (r == null) r = new double[]{0, 0, 1, 1}; double w = r[2] * W, h = r[3] * H; if (w < 20 || h < 20) return; Graphics2D g = (Graphics2D) g0.create(); g.translate(r[0] * W, r[1] * H); if (banner(a, g, w, h)) { g.dispose(); return; } double sc = Math.max(0.7, Math.min(1, Math.min(w / 520, h / 260 + 0.25)));
         ArrayList<H> own = new ArrayList<>(), leg = new ArrayList<>(), surf = new ArrayList<>(); all(a, "Axis", own); all(a, "Legend", leg); all(a, "Surface", surf); double vis = a.kids.isEmpty() ? 0 : a.num("axesflag", 1); boolean frame = vis == 1 || vis == 5 || vis == 3;
-        H tt = a.p.get("title") instanceof H t ? t : null, xl = a.p.get("x_label") instanceof H t ? t : null, yl = a.p.get("y_label") instanceof H t ? t : null; if (!surf.isEmpty()) xl = yl = null; Box b = new Box(); b.b = bounds(a); { double[] q = {0, Double.POSITIVE_INFINITY, 0, 0}; for (H k : a.kids) if (k.kind.equals("Compound") || k.kind.equals("Fill")) walk(k, q); b.low = q[1] + 1e-9 * Math.abs(q[1]); }
+        H tt = a.p.get("title") instanceof H t ? t : null, xl = a.p.get("x_label") instanceof H t ? t : null, yl = a.p.get("y_label") instanceof H t ? t : null; if (!surf.isEmpty()) xl = yl = null; Box b = new Box(); b.b = bounds(a); { double[] q = {0, Double.POSITIVE_INFINITY, 0, 0}; for (H k : a.kids) if (k.kind.equals("Compound") || k.kind.equals("Fill")) walk(k, q); b.low = q[1] + 1e-9 * Math.abs(q[1]); if (Double.isFinite(q[1])) for (H k : own) if (k.text("dir").equals("d")) { double[] c = k.nums("y"); if (c != null && c.length > 0 && c[0] > b.b[1] && c[0] <= b.low && c[0] < b.b[3]) b.b[1] = c[0]; } }
         g.setFont(font(points(a.num("font_size", 2), sc), false)); FontMetrics fm = g.getFontMetrics(); double left = 14, right = 16, top = 12, bottom = 12;
-        double[] xt = nice(b.b[0], b.b[2], (int) Math.max(3, w / 90)), yt = nice(b.b[1], b.b[3], (int) Math.max(3, h / 45)); String[] xs = names(xt), ys = names(yt);
+        double[] xt = nice(b.b[0], b.b[2], (int) Math.max(4, w / 70)), yt = nice(b.b[1], b.b[3], (int) Math.max(4, h / 42)); String[] xs = names(xt), ys = names(yt);
         if (a.p.get("x_ticks") instanceof Lst l && l.v.size() > 2) { xt = Ops.num(l.v.get(1)).re; xs = ((Str) l.v.get(2)).s; } if (a.p.get("y_ticks") instanceof Lst l && l.v.size() > 2) { yt = Ops.num(l.v.get(1)).re; ys = ((Str) l.v.get(2)).s; }
         if (frame && surf.isEmpty()) { for (String s : ys) left = Math.max(left, fm.stringWidth(s) + 16); bottom = fm.getHeight() + 12; right = Math.max(right, xs.length > 0 ? fm.stringWidth(xs[xs.length - 1]) / 2.0 + 6 : 0); }
-        for (H q : own) { Font old = g.getFont(); g.setFont(font(points(q.num("fontsize", 2), sc), false)); FontMetrics m = g.getFontMetrics(); String d = q.text("dir"); String[] v = q.p.get("val") instanceof Str s ? s.s : new String[0]; double mw = 0; for (String s : v) mw = Math.max(mw, m.stringWidth(s.trim())); if (d.equals("l")) left = Math.max(left, mw + 18); else if (d.equals("r")) right = Math.max(right, mw + 18); else { bottom = Math.max(bottom, m.getHeight() + 10); if (v.length > 0) right = Math.max(right, m.stringWidth(v[v.length - 1].trim()) / 2.0 + 6); } g.setFont(old); }
-        String title = tt == null || tt.on("off", false) ? "" : tt.text("text"); Font tf = null; if (!title.isEmpty()) { double ps = points(tt.num("font_size", 3) + 0.5, sc); do { tf = font(ps, true); ps -= 0.5; } while (g.getFontMetrics(tf).stringWidth(title) > w - 12 && ps > 8); top = g.getFontMetrics(tf).getHeight() + 14; }
+        for (H q : own) { Font old = g.getFont(); g.setFont(font(points(q.num("fontsize", 2), sc), false)); FontMetrics m = g.getFontMetrics(); String d = q.text("dir"); String[] v = labelsOf(q); double mw = 0; for (String s : v) mw = Math.max(mw, m.stringWidth(s.trim())); if (d.equals("l")) left = Math.max(left, mw + 18); else if (d.equals("r")) right = Math.max(right, mw + 18); else { bottom = Math.max(bottom, m.getHeight() + 10); if (v.length > 0) right = Math.max(right, m.stringWidth(v[v.length - 1].trim()) / 2.0 + 6); if (v.length > 0) left = Math.max(left, m.stringWidth(v[0].trim()) / 2.0 + 4); } g.setFont(old); }
+        String title = tt == null || tt.on("off", false) ? "" : tt.text("text"); Font tf = null; List<String> lines = List.of(); if (!title.isEmpty()) { tf = titleFont(title, points(tt.num("font_size", 3) + 0.5, sc), g, w - 16); lines = split(title, g.getFontMetrics(tf), w - 16, w < 300 ? 3 : 2); top = lines.size() * g.getFontMetrics(tf).getHeight() + 14; }
         if (xl != null && !xl.text("text").isEmpty()) bottom += fm.getHeight() + 2; if (yl != null && !yl.text("text").isEmpty()) left += fm.getHeight() + 2;
-        ArrayList<int[]> rows = new ArrayList<>(); H below = null; double lh = 0; for (H q : leg) if (q.num("opt", 6) == 6) below = q; else if (q.num("opt", 6) == 7) right += legendWidth(q, g, sc) + 10;
-        double legendTop = 0; if (below != null) { rows = wrap(below, g, sc, w - 30); lh = rows.size() * (fm(g, below, sc).getHeight() + 2) + 6; bottom += lh; }
-        b.x0 = left; b.x1 = w - right; b.y0 = top; b.y1 = h - bottom; if (b.x1 - b.x0 < 10 || b.y1 - b.y0 < 10) { g.dispose(); return; }
+        boolean alone = !frame && own.isEmpty(); ArrayList<H> under = new ArrayList<>(); if (!alone) for (H q : leg) if (labels(q).length > 0) under.add(q); double lh = 0; for (H q : under) lh += wrap(q, g, sc, w - 20).size() * (fm(g, q, sc).getHeight() + 2) + 6; bottom += lh;
+        b.x0 = left; b.x1 = w - right; b.y0 = top; b.y1 = h - bottom; for (H q : own) if (q.text("dir").equals("l")) b.keep = kept(q, g, b, sc); grids(a, b); if (b.x1 - b.x0 < 10 || b.y1 - b.y0 < 10) { g.dispose(); return; }
         if (!surf.isEmpty()) { surface(surf.get(0), a, g, b, sc); }
         else {
             if (frame) { g.setColor(new Color(0xE3E3E3)); g.setStroke(new BasicStroke(0.8f)); for (double v : yt) if (v >= b.b[1] && v <= b.b[3]) line(g, b.x0, b.y(v), b.x1, b.y(v)); }
-            java.awt.Shape clip = g.getClip(); g.clip(new Rectangle2D.Double(b.x0 - 1, b.y0 - 2, b.x1 - b.x0 + 2, b.y1 - b.y0 + 4)); draw(a, g, b, sc, false); g.setClip(clip);
+            grid(g, b); java.awt.Shape clip = g.getClip(); g.clip(new Rectangle2D.Double(b.x0 - 1, b.y0 - 2, b.x1 - b.x0 + 2, b.y1 - b.y0 + 4)); bands(a, g, b); draw(a, g, b, sc, false); g.setClip(clip);
             if (frame) {
                 g.setColor(new Color(0x333333)); g.setStroke(new BasicStroke(1f)); line(g, b.x0, b.y0, b.x0, b.y1); line(g, b.x0, b.y1, b.x1, b.y1); g.setFont(font(points(a.num("font_size", 2), sc), false)); double lastEnd = -1e9;
                 for (int i = 0; i < xt.length; i++) if (xt[i] >= b.b[0] - 1e-9 && xt[i] <= b.b[2] + 1e-9) { double x = b.x(xt[i]); line(g, x, b.y1, x, b.y1 + 4); String s = i < xs.length ? xs[i].trim() : ""; double tw = fm.stringWidth(s); if (x - tw / 2 > lastEnd + 4) { text(g, s, x - tw / 2, b.y1 + 6 + fm.getAscent()); lastEnd = x + tw / 2; } }
@@ -88,16 +89,54 @@ final class Scene {
             draw(a, g, b, sc, true);
         }
         g.setColor(new Color(0x222222));
-        if (!title.isEmpty()) { g.setFont(tf); text(g, title, Math.max(4, (w - g.getFontMetrics().stringWidth(title)) / 2), (tt.on("middle", false) ? h / 2 : 8) + g.getFontMetrics().getAscent()); }
+        if (!title.isEmpty()) { g.setFont(tf); FontMetrics m = g.getFontMetrics(); double y = (tt.on("middle", false) ? Math.max(4, (h - lines.size() * m.getHeight()) / 2) : 8) + m.getAscent(); for (String t : lines) { double tw = m.stringWidth(t), c = tt.on("middle", false) ? w / 2 : (b.x0 + b.x1) / 2; text(g, t, Math.max(6, Math.min(w - 8 - tw, c - tw / 2)), y); y += m.getHeight(); } }
         g.setFont(font(points(2, sc), false)); if (xl != null && !xl.text("text").isEmpty()) { String s = xl.text("text"); text(g, s, (b.x0 + b.x1 - g.getFontMetrics().stringWidth(s)) / 2, h - lh - 8); }
         if (yl != null && !yl.text("text").isEmpty()) { String s = yl.text("text"); AffineTransform t = g.getTransform(); g.rotate(-Math.PI / 2); text(g, s, -(b.y0 + b.y1 + g.getFontMetrics().stringWidth(s)) / 2, 6 + g.getFontMetrics().getAscent()); g.setTransform(t); }
-        if (below != null) { double y = h - lh + 2; for (int[] q : rows) { FontMetrics m = fm(g, below, sc); double tw = 0; for (int i : q) tw += item(below, i, m); double x = (w - tw) / 2; for (int i : q) { entry(below, i, g, x, y, sc); x += item(below, i, m); } y += m.getHeight() + 2; } }
-        for (H q : leg) if (q.num("opt", 6) != 6) { int o = (int) q.num("opt", 1); double lw = legendWidth(q, g, sc); FontMetrics m = fm(g, q, sc); double lhh = labels(q).length * (m.getHeight() + 2) + 6; double x = o == 7 ? b.x1 + 8 : o == 2 || o == 3 ? b.x0 + 8 : b.x1 - lw - 8, y = o == 7 ? (b.y0 + b.y1 - lhh) / 2 : o == 3 || o == 4 ? b.y1 - lhh - 8 : b.y0 + 6; if (!frame && own.isEmpty()) { x = (w - lw) / 2; y = Math.max(top, (h - lhh) / 2); } g.setColor(new Color(255, 255, 255, 215)); g.fill(new Rectangle2D.Double(x, y, lw, lhh)); for (int i = 0; i < labels(q).length; i++) entry(q, i, g, x + 4, y + 3 + i * (m.getHeight() + 2), sc); }
+        double ly = h - lh + 2; for (H q : under) { FontMetrics m = fm(g, q, sc); for (int[] o : wrap(q, g, sc, w - 20)) { double tw = -16; for (int i : o) tw += item(q, i, m); double x = Math.max(6, Math.min(w - 6 - tw, (b.x0 + b.x1 - tw) / 2)); for (int i : o) { entry(q, i, g, x, ly, sc, a); x += item(q, i, m); } ly += m.getHeight() + 2; } ly += 6; }
+        if (alone) for (H q : leg) { double lw = legendWidth(q, g, sc); FontMetrics m = fm(g, q, sc); double lhh = labels(q).length * (m.getHeight() + 2) + 6, x = (w - lw) / 2, y = Math.max(top, (h - lhh) / 2); for (int i = 0; i < labels(q).length; i++) entry(q, i, g, x + 4, y + 3 + i * (m.getHeight() + 2), sc, a); }
         g.dispose();
     }
     private static String[] names(double[] t) { String[] s = new String[t.length]; for (int i = 0; i < s.length; i++) s[i] = Math.abs(t[i]) >= 1e6 || t[i] != 0 && Math.abs(t[i]) < 1e-4 ? Fmt.general(t[i], 4, false) : new java.math.BigDecimal(t[i]).round(new java.math.MathContext(8)).stripTrailingZeros().toPlainString(); return s; }
     private static void line(Graphics2D g, double a, double b, double c, double d) { g.draw(new java.awt.geom.Line2D.Double(a, b, c, d)); }
     private static void text(Graphics2D g, String s, double x, double y) { g.drawString(s, (float) x, (float) y); }
+
+    // ---- titles, grids and bands
+    /** A title in axes of its own, such as the heading of a page of charts. */
+    private static boolean banner(H a, Graphics2D g, double w, double h) {
+        if (!a.kids.isEmpty() || !(a.p.get("title") instanceof H t) || !t.on("middle", false) || t.text("text").isEmpty()) return false;
+        String s = t.text("text"); Font f = titleFont(s, Math.min(17, Math.max(11, h * 0.5)), g, w - 16); g.setFont(f); g.setColor(new Color(0x222222)); FontMetrics m = g.getFontMetrics(); List<String> l = split(s, m, w - 16, Math.max(1, (int) (h / m.getHeight()))); double y = Math.max(0, (h - l.size() * m.getHeight()) / 2) + m.getAscent();
+        for (String q : l) { text(g, q, (w - m.stringWidth(q)) / 2, y); y += m.getHeight(); } return true;
+    }
+    /** A title that is a little too long gets smaller letters; a longer one goes on two or three lines. */
+    private static Font titleFont(String s, double size, Graphics2D g, double w) { double p = size, low = Math.max(9.5, size * 0.8); while (p > low && g.getFontMetrics(font(p, true)).stringWidth(s) > w) p -= 0.5; return font(p, true); }
+    private static List<String> split(String s, FontMetrics m, double w, int most) {
+        ArrayList<String> o = new ArrayList<>(); String t = s.strip();
+        while (!t.isEmpty()) {
+            if (m.stringWidth(t) <= w) { o.add(t); break; } boolean last = o.size() == most - 1; double room = last ? w - m.stringWidth("...") : w; int k = 1, cut = -1; while (k < t.length() && m.stringWidth(t.substring(0, k + 1)) <= room) { if (t.charAt(k) == ' ') cut = k; else if ("+*/=,".indexOf(t.charAt(k)) >= 0) cut = Math.max(cut, cut > k * 0.6 ? cut : k + 1); k++; }
+            if (last) { o.add(t.substring(0, k).strip() + "..."); break; } if (k < t.length() && t.charAt(k) == ' ') cut = k; if (cut <= 0 || cut > k) cut = k; o.add(t.substring(0, cut).strip()); t = t.substring(cut).strip();
+        }
+        return o;
+    }
+    /** The labels of an axis drawn by a command. */
+    private static String[] labelsOf(H q) { if (q.p.get("val") instanceof Str s) return s.s; double[] at = q.nums(q.text("dir").equals("l") || q.text("dir").equals("r") ? "y" : "x"); return at == null ? new String[0] : names(places(q, at)); }
+    private static double[] places(H q, double[] at) { if (!q.text("tics").equals("r") || at.length < 3) return at; int n = Math.max(1, (int) at[2]); double[] z = new double[n + 1]; for (int i = 0; i <= n; i++) z[i] = at[0] + (at[1] - at[0]) * i / n; return z; }
+    /** The marks of a vertical axis that have room for their labels: all, or every second, third ... with zero among them. */
+    private static double[] kept(H q, Graphics2D g, Box b, double sc) {
+        double[] at = q.nums("y"); if (at == null || at.length < 2) return at; at = places(q, at); double need = g.getFontMetrics(font(points(q.num("fontsize", 2), sc), false)).getHeight() * 1.25, gap = Math.abs(b.y(at[1]) - b.y(at[0])); if (!(gap > 0)) return at; int st = (int) Math.ceil(need / gap - 1e-9), from = 0; if (st <= 1) return at;
+        for (int i = 0; i < at.length; i++) if (Math.abs(at[i]) < 1e-12) from = i % st; double[] z = new double[(at.length - 1 - from) / st + 1]; for (int i = 0; i < z.length; i++) z[i] = at[from + i * st]; return z;
+    }
+    private static boolean has(double[] t, double v, double span) { for (double q : t) if (Math.abs(q - v) <= 1e-7 * span) return true; return false; }
+    private static void grids(H a, Box b) { ArrayList<H> l = new ArrayList<>(); all(a, "Polyline", l); for (H k : l) { double[] y = k.nums("y"); if (y == null || y.length < 2 || k.num("line_style", 1) != 2 || k.num("thickness", 1) != 1) continue; boolean flat = true; for (double v : y) flat &= v == y[0]; Color c = colour(k, k.num("foreground", 1)); if (flat && c.getRed() == c.getGreen() && c.getGreen() == c.getBlue() && c.getRed() > 120 && c.getRed() < 230) b.grid.add(k); } }
+    private static void grid(Graphics2D g, Box b) { g.setColor(new Color(0xE3E3E3)); g.setStroke(new BasicStroke(0.8f)); for (H k : b.grid) { double v = k.nums("y")[0]; if (v >= b.b[1] && v <= b.b[3] && (b.keep == null || has(b.keep, v, b.b[3] - b.b[1]))) line(g, b.x0, b.y(v), b.x1, b.y(v)); } }
+    private static Color tint(Color c) { return new Color(c.getRed(), c.getGreen(), c.getBlue(), 28); }
+    /** Two dashed curves of one colour, one above the other, are the limits of a band, which is shaded. */
+    private static void bands(H a, Graphics2D g, Box b) {
+        ArrayList<H> l = new ArrayList<>(); all(a, "Polyline", l); java.util.TreeMap<Double, List<H>> by = new java.util.TreeMap<>(); for (H k : l) if (!b.grid.contains(k) && k.num("line_style", 1) > 1 && !k.on("mark_mode", false)) by.computeIfAbsent(k.num("foreground", 1), q -> new ArrayList<>()).add(k);
+        for (List<H> q : by.values()) { if (q.size() != 2) continue; double[] x = q.get(0).nums("x"), u = q.get(0).nums("y"), v = q.get(1).nums("y"); if (x == null || x.length < 3 || !java.util.Arrays.equals(x, q.get(1).nums("x"))) continue; int up = 0, dn = 0; for (int i = 0; i < x.length; i++) { if (u[i] > v[i]) up++; if (u[i] < v[i]) dn++; } if (up > 0 && dn > 0) continue;
+            int n = 0; for (int i = 0; i < x.length; i++) if (Double.isFinite(u[i]) && Double.isFinite(v[i])) n++; double[] px = new double[2 * n], py = new double[2 * n]; int j = 0; for (int i = 0; i < x.length; i++) if (Double.isFinite(u[i]) && Double.isFinite(v[i])) { px[j] = x[i]; py[j] = u[i]; px[2 * n - 1 - j] = x[i]; py[2 * n - 1 - j] = v[i]; j++; }
+            g.setColor(tint(colour(q.get(0), q.get(0).num("foreground", 1)))); g.fill(path(b, px, py, true)); }
+    }
+    private static boolean barred(H a, double c) { ArrayList<H> l = new ArrayList<>(), z = new ArrayList<>(); all(a, "Bars", l); all(a, "Polyline", z); for (H k : z) if (k.up != null && !k.up.kind.equals("Legend") && k.num("foreground", 1) == c) return false; for (H k : l) if (k.num("foreground", 1) == c) return true; return false; }
 
     // ---- legends
     static String[] labels(H q) { return ((Str) q.p.get("text")).s; }
@@ -105,9 +144,9 @@ final class Scene {
     private static double item(H q, int i, FontMetrics m) { return 34 + 6 + m.stringWidth(labels(q)[i]) + 16; }
     private static double legendWidth(H q, Graphics2D g, double sc) { double w = 0; FontMetrics m = fm(g, q, sc); for (int i = 0; i < labels(q).length; i++) w = Math.max(w, item(q, i, m) - 8); return w; }
     private static ArrayList<int[]> wrap(H q, Graphics2D g, double sc, double w) { ArrayList<int[]> o = new ArrayList<>(); FontMetrics m = fm(g, q, sc); ArrayList<Integer> r = new ArrayList<>(); double x = 0; for (int i = 0; i < labels(q).length; i++) { double t = item(q, i, m); if (x + t > w && !r.isEmpty()) { o.add(r.stream().mapToInt(v -> v).toArray()); r.clear(); x = 0; } r.add(i); x += t; } if (!r.isEmpty()) o.add(r.stream().mapToInt(v -> v).toArray()); return o; }
-    private static void entry(H q, int i, Graphics2D g, double x, double y, double sc) {
+    private static void entry(H q, int i, Graphics2D g, double x, double y, double sc, H a) {
         FontMetrics m = fm(g, q, sc); int n = labels(q).length; H k = 2 * i < q.kids.size() ? q.kids.get(2 * i) : null; double c = k == null ? 1 : k.num("foreground", 1), my = y + m.getHeight() / 2.0; g.setColor(colour(q, Math.abs(c)));
-        if (c < 1 || k != null && k.on("mark_mode", false)) mark(g, (int) (k == null ? 0 : k.num("mark_style", -c)), x + 17, my, 4); else { g.setStroke(stroke(k)); line(g, x, my, x + 34, my); } g.setColor(new Color(0x222222)); g.setFont(m.getFont()); text(g, labels(q)[i], x + 40, y + m.getAscent());
+        if (c < 1 || k != null && k.on("mark_mode", false)) mark(g, (int) (k == null ? 0 : k.num("mark_style", -c)), x + 17, my, 4); else if (barred(a, c)) g.fill(new Rectangle2D.Double(x + 12, my - 5, 12, 10)); else { if (labels(q)[i].toLowerCase().contains("band")) { Color z = g.getColor(); g.setColor(tint(z)); g.fill(new Rectangle2D.Double(x, my - 5, 34, 10)); g.setColor(z); } g.setStroke(stroke(k)); line(g, x, my, x + 34, my); } g.setColor(new Color(0x222222)); g.setFont(m.getFont()); text(g, labels(q)[i], x + 40, y + m.getAscent());
     }
     static BasicStroke stroke(H k) {
         float w = (float) Math.max(1, k == null ? 1.4 : 0.6 + 0.8 * k.num("thickness", 1)); int s = k == null ? 1 : (int) k.num("line_style", 1); float[] d = switch (s) { case 2 -> new float[]{8, 5}; case 3 -> new float[]{5, 4}; case 4 -> new float[]{9, 4, 2, 4}; case 5 -> new float[]{6, 3, 2, 3, 2, 3}; case 6 -> new float[]{4, 3, 1.5f, 3}; case 7 -> new float[]{1.5f, 3}; case 8 -> new float[]{1.5f, 5}; case 9 -> new float[]{2, 2}; default -> null; };
@@ -124,7 +163,7 @@ final class Scene {
             if (!k.on("visible", true)) continue; double[] x = k.nums("x"), y = k.nums("y"); if (!axis) g.setColor(colour(k, k.num("foreground", 1)));
             switch (k.kind) {
                 case "Compound": draw(k, g, b, sc, axis); break;
-                case "Polyline": if (!axis && x != null) line(k, g, b, x, y); break;
+                case "Polyline": if (!axis && x != null && !b.grid.contains(k)) line(k, g, b, x, y); break;
                 case "Bars": if (!axis && x != null) { double u = (b.x1 - b.x0) / Math.max(1, x.length) * 0.6; float w = (float) Math.max(1.2, Math.min(24, Math.min(u, k.num("thickness", 1) * 5))); g.setStroke(new BasicStroke(w, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER)); double base = b.y(Math.max(b.b[1], Math.min(b.b[3], 0))); for (int i = 0; i < x.length; i++) if (!Double.isNaN(y[i]) && y[i] != 0) line(g, b.x(x[i]), base, b.x(x[i]), b.y(y[i])); } break;
                 case "Fill": if (!axis) { Path2D p = path(b, x, y, true); g.setColor(colour(k, k.num("background", 1))); g.fill(p); } break;
                 case "Rect": if (!axis) { double p = b.x(x[0]), q = b.y(y[0]), w = b.x(x[1]) - p, v = b.y(y[1]) - q; Rectangle2D s = new Rectangle2D.Double(Math.min(p, p + w), Math.min(q, q + v), Math.abs(w), Math.abs(v)); double c = k.num("background", 1); g.setColor(colour(k, c)); g.fill(s); } break;
@@ -143,27 +182,32 @@ final class Scene {
     }
     private static void axis(H k, Graphics2D g, Box b, double sc) {
         String d = k.text("dir"), t = k.text("tics"); boolean hor = d.equals("d") || d.equals("u"); double[] at = k.nums(hor ? "x" : "y"), on = k.nums(hor ? "y" : "x"); if (at == null || at.length == 0) return; double c = on == null || on.length == 0 ? (hor ? b.b[1] : b.b[0]) : on[0]; int sub = (int) k.num("sub_tics", 0);
-        if (t.equals("r") && at.length >= 3) { int n = Math.max(1, (int) at[2]); double[] q = new double[n + 1]; for (int i = 0; i <= n; i++) q[i] = at[0] + (at[1] - at[0]) * i / n; at = q; }
+        at = places(k, at);
         String[] v = k.p.get("val") instanceof Str s ? s.s : names(at); g.setColor(colour(k, Math.max(1, k.num("ticscolor", 1)))); g.setStroke(new BasicStroke(1f)); g.setFont(font(points(k.num("fontsize", 2), sc), false)); FontMetrics m = g.getFontMetrics(); Color tc = k.num("labels_font_color", k.num("textcolor", 1)) == -1 ? Color.BLACK : colour(k, Math.max(1, k.num("labels_font_color", k.num("textcolor", 1))));
-        double p = hor ? b.y(Math.max(b.b[1], Math.min(b.b[3], c))) : b.x(c); if (hor) line(g, b.x(at[0]), p, b.x(at[at.length - 1]), p); else line(g, p, b.y(at[0]), p, b.y(at[at.length - 1])); double end = -1e9;
-        for (int i = 0; i < at.length; i++) {
-            String s = i < v.length ? v[i].trim() : ""; if (at[i] < (hor ? b.b[0] : b.b[1]) - 1e-9 * Math.abs(at[i]) - 1e-9 || at[i] > (hor ? b.b[2] : b.b[3]) * (1 + 1e-9) + 1e-9 && !hor) continue;
-            if (hor) { double x = b.x(at[i]), y = d.equals("u") ? p - 6 : (c <= b.low ? p : b.y1) + 6 + m.getAscent(); boolean blank = s.isEmpty() && v.length > 0; if (!blank || sub > 0) line(g, x, p, x, d.equals("u") ? p - 5 : p + 5); double w = m.stringWidth(s); if (!blank && x - w / 2 > end + 3) { g.setColor(tc); text(g, s, x - w / 2, y + 2); end = x + w / 2; g.setColor(colour(k, Math.max(1, k.num("ticscolor", 1)))); } if (i + 1 < at.length) for (int q = 1; q < sub; q++) { double z = b.x(at[i] + (at[i + 1] - at[i]) * q / sub); line(g, z, p, z, p + 3); } }
-            else { double y = b.y(at[i]); boolean lf = d.equals("l"); line(g, p, y, lf ? p - 5 : p + 5, y); g.setColor(tc); text(g, s, lf ? p - 9 - m.stringWidth(s) : p + 9, y + m.getAscent() / 2.0 - 1); g.setColor(colour(k, Math.max(1, k.num("ticscolor", 1)))); }
-        }
+        double p = hor ? b.y(Math.max(b.b[1], Math.min(b.b[3], c))) : b.x(c); Color line = colour(k, Math.max(1, k.num("ticscolor", 1))); if (hor) line(g, b.x(at[0]), p, b.x(at[at.length - 1]), p); else line(g, p, b.y(at[0]), p, b.y(at[at.length - 1]));
+        if (!hor) { line(g, p, b.y0, p, b.y1); double[] keep = kept(k, g, b, sc); for (int i = 0; i < at.length; i++) { if (at[i] < b.b[1] - 1e-9 * Math.abs(at[i]) - 1e-9 || at[i] > b.b[3] + 1e-9 * Math.abs(b.b[3]) + 1e-9 || !has(keep, at[i], b.b[3] - b.b[1])) continue; String s = i < v.length ? v[i].trim() : ""; double y = b.y(at[i]); boolean lf = d.equals("l"); g.setColor(line); line(g, p, y, lf ? p - 4 : p + 4, y); g.setColor(tc); text(g, s, lf ? p - 8 - m.stringWidth(s) : p + 8, y + m.getAscent() / 2.0 - 1); } return; }
+        boolean up = d.equals("u"), low = up || c <= b.low; double q0 = low ? p : b.y1; if (!low) { g.setColor(line); line(g, b.x0, b.y1, b.x1, b.y1); } // the labels of an axis at zero stand below the chart
+        ArrayList<Integer> t1 = new ArrayList<>(); double wide = 0; for (int i = 0; i < at.length; i++) if (at[i] >= b.b[0] - 1e-9 * Math.abs(at[i]) - 1e-9 && i < v.length && !v[i].isBlank()) { t1.add(i); wide = Math.max(wide, m.stringWidth(v[i].trim())); }
+        int st = 1; if (t1.size() > 1) { double gap = (b.x(at[t1.get(t1.size() - 1)]) - b.x(at[t1.get(0)])) / (t1.size() - 1); st = Math.max(1, (int) Math.ceil((wide + 8) / gap - 1e-9)); if (t1.size() > 12 && st == 1 && gap < wide + 14) st = 2; }
+        for (int n = 0; n < t1.size(); n++) { int i = t1.get(n); double x = b.x(at[i]); g.setColor(line); boolean big = n % st == 0; line(g, x, q0, x, up ? q0 - (big ? 5 : 3) : q0 + (big ? 5 : 3)); if (big) { String s = v[i].trim(); double w = m.stringWidth(s); g.setColor(tc); text(g, s, x - w / 2, up ? q0 - 8 : q0 + 8 + m.getAscent()); } }
     }
+
+    private static double step(double a, double b, int k) { return (b - a) / Math.max(1, k - 1); }
+    private static void side(Graphics2D g, Color c, java.util.function.Function<double[], double[]> pr, double[][] at) { Path2D p = new Path2D.Double(); for (int i = 0; i < at.length; i++) { double[] q = pr.apply(at[i]); if (i == 0) p.moveTo(q[0], q[1]); else p.lineTo(q[0], q[1]); } p.closePath(); g.setColor(c); g.fill(p); g.setColor(new Color(40, 40, 40, 120)); g.draw(p); }
 
     /** A surface or a set of columns seen from above at an angle. */
     private static void surface(H s, H a, Graphics2D g, Box b, double sc) {
         double[] x = s.nums("x"), y = s.nums("y"); Num z = (Num) s.p.get("z"); int n = z.r, m = z.c; double lo = Double.POSITIVE_INFINITY, hi = Double.NEGATIVE_INFINITY; for (double v : z.re) if (Double.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } boolean cols = s.on("columns", false); if (cols) lo = Math.min(0, lo); if (hi == lo) hi = lo + 1; double zl = lo, zh = hi, W = b.x1 - b.x0, H = b.y1 - b.y0;
         double ca = Math.cos(Math.toRadians(-30)), sa = Math.sin(Math.toRadians(-30)), el = 0.5; double x0 = x[0], x1 = x[x.length - 1], y0 = y[0], y1 = y[y.length - 1]; if (x1 == x0) x1++; if (y1 == y0) y1++; double X0 = x0, X1 = x1, Y0 = y0, Y1 = y1;
-        java.util.function.Function<double[], double[]> pr = q -> { double u = (q[0] - X0) / (X1 - X0) - 0.5, v = (q[1] - Y0) / (Y1 - Y0) - 0.5, t = (q[2] - zl) / (zh - zl) - 0.5; double p = u * ca - v * sa, d = u * sa + v * ca; return new double[]{b.x0 + W * (0.5 + p * 0.62), b.y0 + H * (0.5 - d * el * 0.8 - t * 0.5), d}; };
+        java.util.function.Function<double[], double[]> pr = q -> { double u = (q[0] - X0) / (X1 - X0) - 0.5, v = (q[1] - Y0) / (Y1 - Y0) - 0.5, t = (q[2] - zl) / (zh - zl) - 0.5; double p = u * ca - v * sa, d = u * sa + v * ca; return new double[]{b.x0 + W * (0.5 + p * 0.62), b.y0 + H * (0.47 - d * el * 0.68 - t * 0.44), d}; };
         g.setColor(new Color(0x999999)); g.setStroke(new BasicStroke(0.8f)); double[][] c = {{x0, y0, lo}, {x1, y0, lo}, {x1, y1, lo}, {x0, y1, lo}, {x0, y1, hi}, {x0, y0, hi}, {x1, y1, hi}}; int[][] e = {{0, 1}, {1, 2}, {2, 3}, {3, 0}, {3, 4}, {0, 5}, {5, 4}, {4, 6}, {6, 2}}; for (int[] q : e) { double[] p = pr.apply(c[q[0]]), r = pr.apply(c[q[1]]); line(g, p[0], p[1], r[0], r[1]); }
-        if (cols) { double dx = (x1 - x0) / Math.max(1, m), dy = (y1 - y0) / Math.max(1, n); for (int i = n - 1; i >= 0; i--) for (int j = 0; j < m; j++) { double px = x0 + dx * (j + 0.5), py = y0 + dy * (i + 0.5); double[] p = pr.apply(new double[]{px, py, 0}), q = pr.apply(new double[]{px, py, z.get(i, j)}); double w = Math.max(3, W / Math.max(m, 1) * 0.3); g.setColor(shade((z.get(i, j) - lo) / (hi - lo))); g.fill(new Rectangle2D.Double(p[0] - w / 2, Math.min(p[1], q[1]), w, Math.abs(p[1] - q[1]) + 1)); } }
+        if (cols) { double dx = (x1 - x0) / Math.max(1, m), dy = (y1 - y0) / Math.max(1, n); g.setStroke(new BasicStroke(0.7f)); double fl = Math.max(lo, Math.min(hi, 0));
+            for (int i = n - 1; i >= 0; i--) for (int j = 0; j < m; j++) { double v = z.get(i, j); if (Double.isNaN(v)) continue; double xa = x0 + dx * (j + 0.25), xb = x0 + dx * (j + 0.75), ya = y0 + dy * (i + 0.25), yb = y0 + dy * (i + 0.75), u = Math.max(fl, v), d = Math.min(fl, v); Color k = shade((v - lo) / (hi - lo));
+                side(g, k.darker(), pr, new double[][]{{xb, ya, d}, {xb, yb, d}, {xb, yb, u}, {xb, ya, u}}); side(g, k, pr, new double[][]{{xa, ya, d}, {xb, ya, d}, {xb, ya, u}, {xa, ya, u}}); side(g, k.brighter(), pr, new double[][]{{xa, ya, u}, {xb, ya, u}, {xb, yb, u}, {xa, yb, u}}); } }
         else { ArrayList<double[]> f = new ArrayList<>(); for (int i = 0; i + 1 < n; i++) for (int j = 0; j + 1 < m; j++) f.add(new double[]{i, j, pr.apply(new double[]{x[j], y[i], 0})[2] + pr.apply(new double[]{x[j + 1], y[i + 1], 0})[2]}); f.sort((p, q) -> Double.compare(q[2], p[2]));
             for (double[] q : f) { int i = (int) q[0], j = (int) q[1]; Path2D p = new Path2D.Double(); int[][] k = {{i, j}, {i, j + 1}, {i + 1, j + 1}, {i + 1, j}}; double v = 0; for (int t = 0; t < 4; t++) { double w = z.get(k[t][0], k[t][1]); v += w / 4; double[] r = pr.apply(new double[]{x[k[t][1]], y[k[t][0]], w}); if (t == 0) p.moveTo(r[0], r[1]); else p.lineTo(r[0], r[1]); } p.closePath(); if (Double.isNaN(v)) continue; g.setColor(shade((v - lo) / (hi - lo))); g.fill(p); g.setColor(new Color(40, 40, 40, 90)); g.setStroke(new BasicStroke(0.5f)); g.draw(p); } }
-        g.setColor(new Color(0x333333)); g.setFont(font(points(1, sc), false)); FontMetrics fm = g.getFontMetrics(); for (double v : nice(lo, hi, 5)) { double[] p = pr.apply(new double[]{x0, y1, v}); String t = names(new double[]{v})[0]; text(g, t, p[0] - fm.stringWidth(t) - 6, p[1] + 4); }
-        ticks(a, "x_ticks", x, g, fm, v -> pr.apply(new double[]{v, Y0, zl}), true); ticks(a, "y_ticks", y, g, fm, v -> pr.apply(new double[]{X1, v, zl}), false);
+        g.setColor(new Color(0x333333)); g.setFont(font(points(1, sc), false)); FontMetrics fm = g.getFontMetrics(); for (double v : nice(lo, hi, 5)) { double[] p = pr.apply(new double[]{x0, y0, v}); String t = names(new double[]{v})[0]; text(g, t, p[0] - fm.stringWidth(t) - 6, p[1] + 4); }
+        ticks(a, "x_ticks", x, g, fm, v -> pr.apply(new double[]{cols ? X0 + (v - X0 + 0.5 * step(X0, X1, m)) * (m - 1.0) / Math.max(1, m) : v, Y0, zl}), true); ticks(a, "y_ticks", y, g, fm, v -> pr.apply(new double[]{X1, cols ? Y0 + (v - Y0 + 0.5 * step(Y0, Y1, n)) * (n - 1.0) / Math.max(1, n) : v, zl}), false);
         if (a.p.get("z_label") instanceof H q && !q.text("text").isEmpty()) text(g, q.text("text"), b.x0 + 4, b.y0 + fm.getAscent());
         double[] p = pr.apply(new double[]{(x0 + x1) / 2, y0, lo}), q = pr.apply(new double[]{x1, (y0 + y1) / 2, lo}); if (a.p.get("x_label") instanceof H k) text(g, k.text("text"), p[0] - fm.stringWidth(k.text("text")) - 4, p[1] + 40); if (a.p.get("y_label") instanceof H k) text(g, k.text("text"), Math.min(q[0] + 20, b.x1 - fm.stringWidth(k.text("text"))), q[1] + 44);
     }

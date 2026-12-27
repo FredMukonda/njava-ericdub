@@ -16,6 +16,7 @@ Run one with `example("ericdub", "name")` in NJava, or paste the file in the con
 - [added_threshold](added_threshold.jsh): regression with two regimes
 - [added_volatility](added_volatility.jsh): GARCH, GJR and EGARCH models
 - [added_elastic_net](added_elastic_net.jsh): lasso and elastic net
+- [added_fevd](added_fevd.jsh): impulse responses and variance decomposition of a VAR
 
 ## Manual
 

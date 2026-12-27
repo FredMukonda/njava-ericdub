@@ -163,7 +163,7 @@ if isempty(beta_co) then
          msg = 'orthogonalized 1 unit';
          cholsigmap    = chol(sigma)'
          Dsr = diag(diag(cholsigmap));
-         P = inv(Dsr)*cholsigmap;
+         P = cholsigmap*inv(Dsr);
       else
          msg = 'unorthogonalized 1 unit';
          P = eye(nendo,nendo)   ;
@@ -187,7 +187,7 @@ if isempty(beta_co) then
             msg = 'orthogonalized 1 unit';
             cholsigmap    = chol(sigma_i)'
             Dsr = diag(diag(cholsigmap));
-            P = inv(Dsr)*cholsigmap;
+            P = cholsigmap*inv(Dsr);
          else
             N=res('nendo')
             msg = 'unorthogonalized 1 unit';
@@ -279,7 +279,7 @@ else
          msg = 'orthogonalized unit';
          cholsigmap    = chol(sigma)'
          Dsr = diag(diag(cholsigmap));
-         P = inv(Dsr)*cholsigmap;
+         P = cholsigmap*inv(Dsr);
       else
          msg = 'unorthogonalized 1 unit';
          P = eye(nendo,nendo);
@@ -304,7 +304,7 @@ else
             msg = 'orthogonalized unit';
             cholsigmap    = chol(sigma)'
             Dsr = diag(diag(cholsigmap));
-            P = inv(Dsr)*cholsigmap;
+            P = cholsigmap*inv(Dsr);
          else
             N=res('nendo')
             msg = 'unorthogonalized 1 unit';
@@ -321,4 +321,4 @@ end
 resirf('innovation type')=msg
 
 endfunction
-// Modified for EricDub, NJava project, December 2026: the constants were taken out of the first state only; the case where the autoregressive terms do not switch used undefined variables
+// Modified for EricDub, NJava project, December 2026: the constants were taken out of the first state only; the case where the autoregressive terms do not switch used undefined variables; triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables

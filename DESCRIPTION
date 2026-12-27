@@ -1,5 +1,5 @@
 Package: ericdub
-Version: 1.0.0
+Version: 1.0.1
 Title: ÉricDub, the econometrics of Grocer (Éric Dubois) in Java
 Description: Single equations, VAR, cointegration, VARMA, GARCH, Markov switching, Kalman filter, GMM, panels, factor models, Bayesian model averaging, automatic model selection, business cycle filters, disaggregation and macroeconometric models, with the functions, examples and data of Grocer, the econometric toolbox for Scilab, plus ARDL bounds, DOLS/FMOLS/CCR, Bai-Perron, Zivot-Andrews, threshold, EGARCH, wild bootstrap and elastic net. Grocer inside (c) Eric Dubois, Emmanuel Michaux et al. Non-commercial use.
 Author: NJava project; Grocer by Eric Dubois, Emmanuel Michaux et al.

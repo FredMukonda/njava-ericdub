@@ -48,7 +48,7 @@ public final class Session {
     }
     private void draw() {
         List<H> l = new ArrayList<>(e.pen.touched); e.pen.touched.clear();
-        if (charts != null) for (H f : l) if (!f.kids.isEmpty()) { Num z = f.p.get("axes_size") instanceof Num n && n.re.length == 2 ? n : null; int w = z == null ? 720 : (int) z.re[0], h = z == null ? 500 : (int) z.re[1]; charts.accept(Scene.title(f), new Scene.Chart(f, w < 100 ? 720 : w, h < 100 ? 500 : h)); }
+        if (charts != null) for (H f : l) if (Scene.drawn(f)) { Num z = f.p.get("axes_size") instanceof Num n && n.re.length == 2 ? n : null; int w = z == null ? 720 : (int) z.re[0], h = z == null ? 500 : (int) z.re[1]; charts.accept(Scene.title(f), new Scene.Chart(f, w < 100 ? 720 : w, h < 100 ? 500 : h)); }
     }
 
     public void run(String text) { guard(() -> { e.eval(text); return null; }); }

@@ -52,7 +52,7 @@ if res('prests') then
    [d2]=date2num_fq(b(2))
    scale=num2date([d1:d2]',fq)
 else
-   scale=zeros(size(sers,1),1)
+   scale=[1:size(sers,1)]'
 end
 
 if notitle then
@@ -71,3 +71,4 @@ end
 
 
 endfunction
+// Modified for EricDub, NJava project, December 2026: without dates the observations are numbered, not all called 0

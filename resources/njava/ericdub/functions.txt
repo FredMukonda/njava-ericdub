@@ -615,3 +615,4 @@ Added by EricDub	bai_perron	several breaks at unknown dates
 Added by EricDub	threshold	regression with two regimes set by the level of a variable
 Added by EricDub	volatility	GARCH, GJR and EGARCH models with normal or Student errors
 Added by EricDub	elastic_net	lasso and elastic net with cross-validation
+Added by EricDub	fevd	forecast error variance decomposition of a VAR or structural VAR, table and chart

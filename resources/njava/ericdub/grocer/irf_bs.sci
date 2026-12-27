@@ -34,7 +34,7 @@ nvar=results('nvar')
 bet=results('beta')
 resid=results('resid')
 x=results('x')
-nobse=N-size(x,2)
+nobse=N
 z=x(:,nlag*neqs+1:$)
 IRF_draws=zeros((S+1)*neqs,neqs*(ndraws+1))
 IRF_draws(:,1:neqs)=IRF
@@ -63,7 +63,7 @@ for i=1:ndraws
    case 'chol2' then
       P0_i = chol(sigma_i)'
       Dsr = diag(diag(P0_i));
-      P_i = inv(Dsr)*P0_i;
+      P_i = P0_i*inv(Dsr);
    case 'svar' then
       results('sigma')=sigma_i
       [B,A,param]=svar1(results,results('def A matrix'),results('def B matrix'),results('structural parameters'))
@@ -79,10 +79,11 @@ end
 
 for i=1:neqs*(S+1)
    for j=1:neqs
-      IRF_i_j=gsort(IRF_draws(i,j+[0:ndraws-1]*neqs),'g','i')
+      IRF_i_j=gsort(IRF_draws(i,j+[0:ndraws]*neqs),'g','i')
       irf_low(i,j)=0.5*(IRF_i_j(low1)+IRF_i_j(low2))
       irf_upp(i,j)=0.5*(IRF_i_j(upp1)+IRF_i_j(upp2))
    end
 end
     
 endfunction
+// Modified for EricDub, NJava project, December 2026: triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables; the degrees of freedom were removed twice; the last draw was left out

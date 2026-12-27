@@ -61,6 +61,8 @@ for i=1:length(varargin)
       mres=part(varargin(i),ieq+1:l)
    case 'meth' then
       meth=part(varargin(i),ieq+1:l)
+   case 'niter' then
+      execstr('ndraws='+part(varargin(i),ieq+1:l))
    case 'ndraws' then
       execstr('ndraws='+part(varargin(i),ieq+1:l))
    case 'size' then
@@ -77,6 +79,8 @@ bet = results('beta')
 // ---- Determine decomposition of Cov matrix -----------------
 if results('meth') == 'structural var' then
       msg = 'IRF of structural residuals';
+      mres='svar'
+      meth='bootstrap'
       P0=results('contemporaneous impact matrix')
       P=P0;
       
@@ -93,10 +97,11 @@ elseif convstr(results('meth')) == 'var'
       msg = 'Orthog. IRF: 1 unit changes';
       P0    = chol(sigma)'
       Dsr = diag(diag(P0));
-      P = inv(Dsr)*P0;
+      P = P0*inv(Dsr);
    else
       msg = 'Unorthog. IRF: 1 unit changes';
       P = eye(N,N);
+      P0=P
    end
 end
 
@@ -126,4 +131,4 @@ end
 pltirf1(res)
  
 endfunction
-// Modified for EricDub, NJava project, December 2026: option ndraws was ignored; option size was ignored and hid function size; structural VAR
+// Modified for EricDub, NJava project, December 2026: option ndraws was ignored; option size was ignored and hid function size; structural VAR; triangular decomposition: the columns, not the rows, are divided, so that a shock of one unit is the same shock for all variables; undefined variable; the asymptotic formula of the Choleski decomposition was used for structural VARs, where it does not hold: their bands come from the bootstrap; the option niter of the help did nothing

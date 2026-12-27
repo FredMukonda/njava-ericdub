@@ -157,6 +157,10 @@ public final class EricDub {
 
     // ---- what ÉricDub adds to Grocer
 
+    /** Forecast error variance decomposition of the results of VAR or svar up to a horizon, with a table and a chart; "noprint" and "noplt" leave one out. */
+    public static Res fevd(Object var, int horizon, String... options) { Object[] a = new Object[options.length + 2]; a[0] = var; a[1] = horizon; System.arraycopy(options, 0, a, 2, options.length); return call("fevd", a); }
+    /** Variance decomposition of a structural VAR at the horizons given, as Grocer computes it; fevd also draws it. */
+    public static Res svar_vardecomp(Object svar, double[] horizons, Object... options) { Object[] a = new Object[options.length + 2]; a[0] = svar; double[][] h = new double[horizons.length][1]; for (int i = 0; i < h.length; i++) h[i][0] = horizons[i]; a[1] = h; System.arraycopy(options, 0, a, 2, options.length); return call("svar_vardecomp", a); }
     /** OLS with standard errors that hold when the variance is not constant: type is HC0, HC1, HC2, HC3, HC4 or "cluster=name". */
     public static Res ols_robust(String type, Object y, Object... x) { return More.olsRobust(type, y, x); }
     /** Tests that one coefficient is zero with a wild bootstrap under the null hypothesis. */
